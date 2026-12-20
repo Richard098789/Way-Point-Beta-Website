@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Follow a simulated pickup through automatic or manual routing and patient handover.">
-  <title>Workflow · Waypoint</title>
+  <meta name="description" content="Start with a simulated pickup in Dispatch, follow a practice route in Driver or check a hospital’s arrival timeline. Use Change role in the sidebar to switch views.">
+  <title>Workflows · Waypoint</title>
   <link rel="icon" href="assets/waypoint.svg" type="image/svg+xml">
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
@@ -17,72 +17,98 @@
   <main id="main">
     <div class="wrap inside">
       <aside><nav class="toc" aria-label="On this page"><span>On this page</span>
-        <a href="#journey">Pickup to handover</a>
+        <a href="#dispatch">Dispatch a pickup</a>
         <a href="#routing">Destination decision</a>
-        <a href="#comparison">Policy comparison</a>
+        <a href="#driver">Practice a drive</a>
+        <a href="#hospital">Hospital arrivals</a>
       </nav></aside>
       <article>
         <div class="eyebrow">How it works</div>
-        <h1>From pickup to handover</h1>
-        <p class="lead">Follow one fictional case from Union Station. Each step pairs your action with the simulator’s response and shows how to handle a detour.</p>
-        <section id="journey" aria-label="Simulation workflow">
-          <div class="legend"><span>You</span><span>Waypoint</span><span>Decision or recovery</span></div>
+        <h1>Three ways to try the beta</h1>
+        <p class="lead">Start with a simulated pickup in Dispatch, follow a practice route in Driver or check a hospital’s arrival timeline. Use Change role in the sidebar to switch views.</p>
+        <section id="dispatch">
+          <h2>Dispatch a pickup</h2><p>Start with Dispatch to compare hospitals and complete the primary workflow.</p>
           <ol class="journey">
-          <li>
-            <span class="marker"><i data-icon="map-pin"></i></span>
-            <div class="stage"><h2><small>01</small>Set the pickup</h2>
-              <div class="duo"><div><b>You</b><p>Choose Union Station in Overview and click Find hospitals.</p></div><div><b>Waypoint</b><p>Waypoint checks the location and loads five Toronto hospitals.</p></div></div>
-
-              <p class="decision"><i data-icon="signpost"></i>Invalid location? Select a listed landmark and retry.</p>
-            </div></li>
-          <li>
-            <span class="marker"><i data-icon="route"></i></span>
-            <div class="stage"><h2><small>02</small>Compare options</h2>
-              <div class="duo"><div><b>You</b><p>Compare the drive, estimated offload and total time. Expand a time breakdown.</p></div><div><b>Waypoint</b><p>Waypoint ranks the combined estimates and highlights the best total.</p></div></div>
-
-              <p class="decision"><i data-icon="signpost"></i>Travel unavailable? The ranking switches to offload only.</p>
-            </div></li>
-          <li>
-            <span class="marker"><i data-icon="ambulance"></i></span>
-            <div class="stage"><h2><small>03</small>Start transport</h2>
-              <div class="duo"><div><b>You</b><p>Click Simulate pickup at this location. To use manual approval, configure a run first in Scenario builder.</p></div><div><b>Waypoint</b><p>The app creates or resumes a run and schedules the pickup for the next simulated minute.</p></div></div>
-
-              <p class="decision"><i data-icon="signpost"></i>No new case yet? Check the clock and available transport capacity.</p>
-            </div></li>
-          <li id="routing">
-            <span class="marker"><i data-icon="git-branch"></i></span>
-            <div class="stage"><h2><small>04</small>Assign a hospital</h2>
-              <div class="duo"><div><b>You</b><p>Choose a routing mode. In manual mode, review and confirm a destination.</p></div><div><b>Waypoint</b><p>The simulation checks capability and reported capacity before committing a vehicle.</p></div></div>
-              <div class="fork"><strong>Dispatcher approval?</strong><div><span><b>Off</b>Policy assigns an eligible site</span><span><b>On</b>Review next → Confirm</span></div><strong>Destination confirmed</strong></div>
-              <p class="decision"><i data-icon="signpost"></i>No eligible site? Check hospital slots and wait for the latest capacity report.</p>
-            </div></li>
-          <li>
-            <span class="marker"><i data-icon="hospital"></i></span>
-            <div class="stage"><h2><small>05</small>Track the arrival</h2>
-              <div class="duo"><div><b>You</b><p>Open Incoming ambulances and click a hospital with an inbound trip.</p></div><div><b>Waypoint</b><p>The hospital view shows the confirmed vehicle and its estimated arrival window.</p></div></div>
-
-              <p class="decision"><i data-icon="signpost"></i>List empty? Check for pending approvals or cases that have already arrived.</p>
-            </div></li>
-          <li>
-            <span class="marker"><i data-icon="activity"></i></span>
-            <div class="stage"><h2><small>06</small>Finish handover</h2>
-              <div class="duo"><div><b>You</b><p>Return to Live operations. Press Play, or pause and advance five minutes at a time.</p></div><div><b>Waypoint</b><p>After arrival, the case waits for a handover slot. The completed count increases when service ends.</p></div></div>
-
-              <p class="decision"><i data-icon="signpost"></i>Still waiting? Check the queue and slot capacity in Hospital network.</p>
-            </div></li>
+            <li><span class="marker"><i data-icon="map-pin"></i></span>
+              <div class="stage"><h3><small>01</small>Set a pickup</h3>
+                <div class="duo"><div><b>You</b><p>Open Dispatch → Overview. Select Union Station, then Find hospitals.</p></div><div><b>Simulator</b><p>The simulator checks the landmark and ranks five Toronto hospitals.</p></div></div>
+                <p class="decision"><i data-icon="signpost"></i>Location rejected? Use a listed landmark instead of a free-text address.</p>
+              </div>
+            </li>
+            <li><span class="marker"><i data-icon="route"></i></span>
+              <div class="stage"><h3><small>02</small>Choose what to test</h3>
+                <div class="duo"><div><b>You</b><p>Compare the drive and estimated offload. Click Simulate pickup at this location.</p></div><div><b>Simulator</b><p>Live operations opens and schedules a patient for the next simulation minute.</p></div></div>
+                <p class="decision"><i data-icon="signpost"></i>Open directions opens Google Maps separately. Return to Overview to start a simulation.</p>
+              </div>
+            </li>
+            <li id="routing"><span class="marker"><i data-icon="git-branch"></i></span>
+              <div class="stage"><h3><small>03</small>Assign a destination</h3>
+                <div class="duo"><div><b>You</b><p>In Live operations, leave Coordinated selected or choose Nearest eligible. Turn on Dispatcher approval for a future pickup if you want to choose manually.</p></div><div><b>Simulator</b><p>The policy checks site eligibility. Coordinated uses travel plus offload. Nearest eligible uses travel alone.</p></div></div>
+                <div class="fork"><strong>Dispatcher approval?</strong><div><span><b>Off</b>Policy assigns a site</span><span><b>On</b>Review next → Confirm</span></div><strong>Destination confirmed</strong></div>
+                <p class="decision"><i data-icon="signpost"></i>For manual review, pause when a case is waiting. If no site is eligible, check reported capacity in Hospital network.</p>
+              </div>
+            </li>
+            <li><span class="marker"><i data-icon="ambulance"></i></span>
+              <div class="stage"><h3><small>04</small>Follow the transfer</h3>
+                <div class="duo"><div><b>You</b><p>When En route rises, pause. Open Incoming ambulances or switch to Hospital in the same tab.</p></div><div><b>Simulator</b><p>The confirmed trip appears until arrival. The crew waits for a handover slot after reaching the hospital.</p></div></div>
+                <p class="decision"><i data-icon="signpost"></i>Empty list? Check that a destination was confirmed and the trip hasn’t already arrived.</p>
+              </div>
+            </li>
+            <li><span class="marker"><i data-icon="activity"></i></span>
+              <div class="stage"><h3><small>05</small>Complete and export</h3>
+                <div class="duo"><div><b>You</b><p>Return to Dispatch → Live operations. Choose 15 min / sec and Play. Pause when Completed handovers increases, then select Export run.</p></div><div><b>Simulator</b><p>The counter records a completed transfer. The download includes simulation settings, events and results.</p></div></div>
+                <p class="decision"><i data-icon="signpost"></i>Still waiting? Check for a manual decision or occupied slots. Export before the temporary session is lost.</p>
+              </div>
+            </li>
           </ol>
         </section>
-        <section id="comparison"><h2>Compare routing policies</h2>
-          <p>Try the experiment again with the same simulated demand. Unlike the live run, this comparison uses the saved settings and leaves out manually added pickups and slot changes.</p>
-          <figure class="diagram" aria-label="Matched experiment flow">
-            <div class="node"><i data-icon="mouse-pointer-click"></i><div><b>Choose a scenario and 3, 5 or 10 seeds</b><small>Select Run comparison. Use distinct seeds for each pair of runs.</small></div></div>
-            <div class="flow-label">Same cases and ED snapshot</div>
-            <div class="branches"><div class="node"><i data-icon="map-pin"></i><div><b>Nearest eligible</b><small>Minimize travel time.</small></div></div><div class="node"><i data-icon="route"></i><div><b>Coordinated</b><small>Minimize travel plus offload.</small></div></div></div>
-            <div class="flow-label">Paired outcomes</div>
-            <div class="node"><i data-icon="chart-no-axes-combined"></i><div><b>Check completed and unfinished trips</b><small>If too many trips are unfinished, try a longer duration in Scenario builder and compare again. Otherwise, select Download CSV.</small></div></div>
-          </figure>
-          <a class="textlink" href="docs.html#evaluation">Understand your results <i data-icon="arrow-right"></i></a>
+        <section id="driver">
+          <h2>Practice a drive</h2><p>Directions is a standalone exercise. It starts at Queen St W & Spadina Ave and runs without a dispatch case.</p>
+          <ol class="journey">
+            <li><span class="marker"><i data-icon="map-pin"></i></span>
+              <div class="stage"><h3><small>01</small>Pick a destination</h3>
+                <div class="duo"><div><b>You</b><p>Choose Driver → Directions. Change Destination to Sunnybrook.</p></div><div><b>Simulator</b><p>The map previews two illustrative routes with estimated distance and travel time.</p></div></div>
+                <p class="decision"><i data-icon="signpost"></i>No map? Choose Directions from the sidebar. A previous role may have left Overview open.</p>
+              </div>
+            </li>
+            <li><span class="marker"><i data-icon="route"></i></span>
+              <div class="stage"><h3><small>02</small>Start navigation</h3>
+                <div class="duo"><div><b>You</b><p>Choose Fastest or the alternative, then Start navigation. Try Zoom in, Zoom out and Recenter.</p></div><div><b>Simulator</b><p>The marker moves automatically. The next turn, remaining time and distance update along the route.</p></div></div>
+                <p class="decision"><i data-icon="signpost"></i>Need a different destination? Select End to return to the preview.</p>
+              </div>
+            </li>
+            <li><span class="marker"><i data-icon="circle-check"></i></span>
+              <div class="stage"><h3><small>03</small>Finish the exercise</h3>
+                <div class="duo"><div><b>You</b><p>At You have arrived, select Done. Use Change role to return to the three role choices.</p></div><div><b>Simulator</b><p>The map resets. The practice drive does not create a pickup or hospital arrival.</p></div></div>
+                <p class="decision"><i data-icon="signpost"></i>Want to follow an incoming ambulance? Start a pickup in Dispatch instead.</p>
+              </div>
+            </li>
+          </ol>
         </section>
+        <section id="hospital">
+          <h2>Review hospital arrivals</h2><p>Use Hospital to inspect an arrival timeline. The source of the displayed cases depends on whether a run is loaded.</p>
+          <ol class="journey">
+            <li><span class="marker"><i data-icon="hospital"></i></span>
+              <div class="stage"><h3><small>01</small>Identify the data source</h3>
+                <div class="duo"><div><b>You</b><p>Choose Hospital → Incoming ambulances. Check the vehicle IDs and inbound counts.</p></div><div><b>Simulator</b><p>Without a loaded run, five sample vehicles appear. With a run, only confirmed trips still en route appear.</p></div></div>
+                <p class="decision"><i data-icon="signpost"></i>Seeing AMB-M1 or AMB-M2? Those are samples. Resume a pickup in Dispatch in the same browser tab.</p>
+              </div>
+            </li>
+            <li><span class="marker"><i data-icon="clock-3"></i></span>
+              <div class="stage"><h3><small>02</small>Inspect a hospital</h3>
+                <div class="duo"><div><b>You</b><p>In By hospital, choose a site with an arrival time. Try Toronto General in the sample view.</p></div><div><b>Simulator</b><p>The timeline groups arrivals into 15-minute windows. The table lists each unit’s ETA and simulated care needs.</p></div></div>
+                <p class="decision"><i data-icon="signpost"></i>If the sidebar says Start a scenario first, use the hospital name in the table for sample data.</p>
+              </div>
+            </li>
+            <li><span class="marker"><i data-icon="blocks"></i></span>
+              <div class="stage"><h3><small>03</small>Test capacity</h3>
+                <div class="duo"><div><b>You</b><p>With a run loaded, open Hospital network and change a site’s simulated handover slots. Switch to Dispatch to advance the clock.</p></div><div><b>Simulator</b><p>Queue estimates update as time advances. Existing handovers can finish even if capacity is set to zero.</p></div></div>
+                <p class="decision"><i data-icon="signpost"></i>Zero slots blocks new handovers. Restore a positive capacity to reopen the site.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+        <a class="textlink" href="setup.html#tutorial">Watch all three roles <i data-icon="arrow-right"></i></a>
       </article>
     </div>
   </main>

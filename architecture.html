@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Explore the Waypoint beta simulator topology, data flows, storage, dependencies and changes since alpha.">
+  <meta name="description" content="GitHub Pages serves this guide. Launch app opens Kinetic Ambulance Flow on Vercel, where the Next.js application handles the simulation and its API.">
   <title>Architecture · Waypoint</title>
   <link rel="icon" href="assets/waypoint.svg" type="image/svg+xml">
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,45 +18,57 @@
     <div class="wrap inside">
       <aside><nav class="toc" aria-label="On this page"><span>On this page</span>
         <a href="#topology">System topology</a>
-        <a href="#data">Data and dependencies</a>
+        <a href="#storage">Session storage</a>
+        <a href="#data">Model and data</a>
         <a href="#alpha">Changes since alpha</a>
         <a href="#reference">Implementation</a>
       </nav></aside>
       <article>
         <div class="eyebrow">System design</div>
-        <h1>Beta architecture</h1>
-        <p class="lead">Waypoint runs on one computer. The browser sends actions to a local server, which advances the simulation and saves each change.</p>
+        <h1>How the beta runs</h1>
+        <p class="lead">GitHub Pages serves this guide. Launch app opens Kinetic Ambulance Flow on Vercel, where the Next.js application handles the simulation and its API.</p>
+
         <section id="topology"><h2>System topology</h2>
-          <figure class="diagram topology" aria-label="Browser, Worker, simulation modules and D1 data flows">
-            <div class="node"><i data-icon="monitor"></i><div><b>React browser workspace</b><small>Overview · Scenario builder · Live operations · Hospital network · Incoming · Evaluation</small></div></div>
-            <div class="flow-label">↓ HTTP actions and queries &nbsp; ↑ JSON state and exports</div>
+          <figure class="diagram topology" aria-label="Flow from GitHub Pages through the browser to Vercel and the configured storage provider">
+            <div class="node"><i data-icon="github"></i><div><b>GitHub Pages · Waypoint</b><small>Static guides, videos and links to GitHub Issues.</small></div></div>
+            <div class="flow-label">Launch app ↓ Opens a separate website</div>
+            <div class="node"><i data-icon="monitor"></i><div><b>Browser · React</b><small>Driver, Dispatch and Hospital share one workspace. Directions and example arrivals run in the browser. Local storage keeps the current run ID.</small></div></div>
+            <div class="flow-label">↓ HTTPS requests &nbsp; ↑ JSON results and exports</div>
             <div class="boundary">
-              <strong>Local Cloudflare Worker · vinext / Vite</strong>
-              <div class="node"><i data-icon="server"></i><div><b>API routes · /api/*</b><small>Validate inputs with Zod, check revisions and coordinate simulation updates.</small></div></div>
-              <div class="flow-label">↓ Validated actions &nbsp; ↑ Predictions and run state</div>
-              <div class="branches"><div class="node"><i data-icon="route"></i><div><b>Travel and offload</b><small>Estimate distance, service time and queue delay.</small></div></div><div class="node"><i data-icon="activity"></i><div><b>Simulation engine</b><small>Assign trips, advance queues and compare policies.</small></div></div></div>
+              <strong>Vercel · Next.js application</strong>
+              <div class="node"><i data-icon="server"></i><div><b>API routes · /api/*</b><small>Validate requests with Zod, load scenarios and check the revision before updating a run.</small></div></div>
+              <div class="flow-label">↓ Actions &nbsp; ↑ Travel, offload and case state</div>
+              <div class="branches"><div class="node"><i data-icon="route"></i><div><b>Routing and forecasts</b><small>Rank eligible hospitals using travel and projected offload.</small></div></div><div class="node"><i data-icon="activity"></i><div><b>Simulation engine</b><small>Advance the clock, manage slots and record handovers.</small></div></div></div>
+              <div class="flow-label">↕ Run state and events</div>
+              <div class="node"><i data-icon="database"></i><div><b>Storage adapter</b><small>Read and write scenarios, runs, events and evaluations. DATABASE_URL selects the storage provider.</small></div></div>
             </div>
-            <div class="branches connectors"><div><div class="flow-label">↕ API reads and writes</div><div class="node"><i data-icon="database"></i><div><b>Local D1 database</b><small>Scenarios, runs, events and evaluations.</small></div></div></div>
-              <div><div class="flow-label">↑ Model inputs</div><div class="node"><i data-icon="hard-drive"></i><div><b>Bundled data</b><small>Toronto baselines, hospital sites and trained model.</small></div></div></div></div>
-            <div class="external"><span>External services</span>
-              <div class="node"><i data-icon="cloud"></i><div><b>ER Compass → Worker</b><small>Optional HTTPS feed of posted ED waits for display.</small></div></div>
-              <div class="node"><i data-icon="globe"></i><div><b>Browser → Google Maps</b><small>Optional directions link using the selected coordinates.</small></div></div>
+            <div class="branches connectors">
+              <div><div class="flow-label">Unset ↕ Current beta</div><div class="node"><i data-icon="hard-drive"></i><div><b>Server memory</b><small>Temporary data scoped to one server instance.</small></div></div></div>
+              <div><div class="flow-label">Configured ↕ Optional</div><div class="node"><i data-icon="database"></i><div><b>Neon Postgres</b><small>Persistent tables shared across instances.</small></div></div></div>
             </div>
-            <figcaption>Solid outlines show local components. Dashed outlines mark optional external connections. The static documentation site runs separately.</figcaption>
+            <div class="external"><span>Other data flows</span>
+              <div class="node"><i data-icon="file-text"></i><div><b>Bundled inputs → API</b><small>Toronto hospital baselines and an experimental public-data model.</small></div></div>
+              <div class="node"><i data-icon="cloud"></i><div><b>ER Compass → API</b><small>Optional posted emergency department waits for context.</small></div></div>
+              <div class="node"><i data-icon="globe"></i><div><b>Browser → Google Maps</b><small>Only when the user opens external directions from Overview.</small></div></div>
+              <div class="node"><i data-icon="github"></i><div><b>Website → GitHub Issues</b><small>Feedback goes to the website repository. No simulation data is attached automatically.</small></div></div>
+            </div>
+            <figcaption>Each deployment uses one storage provider. The posted ED wait feed and Google Maps do not supply simulated queue or drive times.</figcaption>
           </figure>
         </section>
-        <section id="data"><h2>Data and dependencies</h2>
-          <h3>One run across multiple views</h3>
-          <p>The browser keeps the active run ID in local storage. When you change capacity or confirm a trip, the Worker checks the run revision and saves the updated state and new events in a single D1 batch. Stale writes are rejected so a second tab cannot silently replace a newer decision.</p>
-          <h3>Two kinds of estimate</h3>
-          <p>Before a run starts, the app uses an experimental public-data model anchored to Toronto statistics, or historical averages when needed. During a run, forecasts use simulated queues, incoming trips and handover slots. The <a href="docs.html#model">user guide</a> explains how to interpret both.</p>
-          <p>The server refreshes ER Compass readings every 15 minutes while in use. If the service is unavailable, cached readings or historical context remain. Posted ED waits do not change the offload forecast. The app estimates travel locally and has no live traffic integration.</p>
+        <section id="storage"><h2>What survives a role change?</h2>
+          <p>The browser remembers the run ID. When you switch roles, the workspace asks the API for that run. A successful lookup restores the clock and vehicles. When no run loads, Incoming ambulances shows five built-in examples. The Driver map runs independently.</p>
+          <p>The <a href="https://kinetic-ambulance-flow.vercel.app/api/health">hosted health endpoint</a> reported <code>storage: memory</code> during verification. A restart or a request reaching another server instance can make the run unavailable. Download <strong>Export run</strong> before leaving. The role selector changes which views are available and provides no identity verification.</p>
+        </section>
+        <section id="data"><h2>Model and data</h2>
+          <p>Before a run, the simulator uses a public-data model anchored to Toronto hospital statistics, with a historical fallback. During a run it projects delays from reported handover capacity, queue readiness and confirmed arrivals. The model does not use live traffic, patient records or real ambulance locations.</p>
+          <p>The server refreshes cached ER Compass readings every 15 minutes while in use. An unavailable feed does not prevent a simulation. See <a href="docs.html#model">reading estimates</a> for the difference between ED waits and ambulance offload.</p>
         </section>
         <section id="alpha"><h2>Changes since alpha</h2>
-          <p><strong>The application topology is unchanged from alpha.</strong> The alpha release used the same simulation, incoming hospital views and prediction model. Keeping these together lets testers reproduce a case locally without cloud credentials or a separate model server. The beta website adds an independent entry point for installation, videos and feedback.</p>
+          <p>Alpha’s API used a Cloudflare D1 binding. The beta uses a storage adapter so the app can run on Vercel without that binding. Memory mode makes short trials possible without database credentials. Optional Neon Postgres supports longer experiments that need persistence.</p>
+          <p>The role selector narrows each sidebar to the relevant tasks. The independent Driver exercise and sample arrivals let testers explore two roles before starting a simulation.</p>
         </section>
         <section id="reference"><h2>Implementation</h2>
-          <p>This guide covers <a href="https://github.com/dcsil/Hospital_Coordination/tree/3066f0864947711c70931dd7aed5b3586f2eed04/ambulance-flow">application revision 3066f08</a>. See the <a href="docs.html#api">API reference</a> for routes, example requests and error recovery.</p>
+          <p>Review the <a href="https://github.com/dcsil/Hospital_Coordination/tree/b1473f0c1d2c2d9bdcf7aa3536ba945da27f06c0/ambulance-flow">verified source at b1473f0</a>, the <a href="docs.html#api">API reference</a> or the <a href="docs.html#deployment">deployment guide</a>.</p>
         </section>
       </article>
     </div>
