@@ -1369,3 +1369,34 @@ article :is(p, li) a:hover {
   background: #0c1931dd;
   border-radius: 6px;
 }
+
+.github.primary i:last-child { color: inherit; margin-left: 0; }
+.actions .primary i { margin-left: 0; }
+#demo .movie { scroll-margin-top: 100px; }
+
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+.chapters button {
+  padding: 12px 14px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--mist);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.chapters button:hover { background: var(--pale); border-color: #a7c0fc; }
+.chapters time { display: block; font-size: 12px; color: var(--blue); font-variant-numeric: tabular-nums; }
+.instructions li { padding-left: 6px; }
+.journey { margin-top: 26px; }
+.stage h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; }
+@media(max-width: 650px) {
+  .chapters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .chapters button { padding: 9px; }
+  .stage h3 { font-size: 18px; }
+}

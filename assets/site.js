@@ -14,12 +14,13 @@ const links = Object.entries(pages)
   .join("");
 const github =
   '<a class="button github" href="https://github.com/dcsil/Hospital_Coordination"><i data-icon="github"></i>GitHub<i data-icon="arrow-up-right"></i></a>';
+const launch = '<a class="button github primary" href="https://kinetic-ambulance-flow.vercel.app/" target="_blank" rel="noopener">Launch app <i data-icon="arrow-up-right"></i></a>';
 const header = document.querySelector("#header");
-header.innerHTML = `<div class="wrap bar">${logo}<nav id="navigation" aria-label="Main">${links}</nav>${github}
+header.innerHTML = `<div class="wrap bar">${logo}<nav id="navigation" aria-label="Main">${links}</nav>${["index", "setup"].includes(active) ? github : launch}
   <button id="toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation"><i data-icon="menu"></i><i data-icon="x"></i></button></div>`;
 document.querySelector("#footer").innerHTML = `<div class="wrap">
   <div class="footer-top">${logo}<nav aria-label="Footer">${links}</nav></div>
-  <div class="byline"><span>© Team Kinetic · University of Toronto</span><span>Research simulation only. Never use for clinical care or live dispatch.</span></div></div>`;
+  <div class="byline"><span>© Team Kinetic · <a href="https://github.com/dcsil/Hospital_Coordination">Application source</a></span><span>Research simulation only. Never use for clinical care or live dispatch.</span></div></div>`;
 const toggle = document.querySelector("#toggle");
 function setOpen(open) {
   toggle.setAttribute("aria-expanded", String(open));
@@ -76,12 +77,21 @@ for (const movie of document.querySelectorAll(".movie")) {
     });
   }
   play.onclick = start;
+  movie.closest("section").querySelectorAll("[data-seek]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const seek = () => { video.currentTime = Number(button.dataset.seek); };
+      if (video.readyState > 0) seek();
+      else video.addEventListener("loadedmetadata", seek, { once: true });
+      movie.scrollIntoView({ block: "center" });
+      start();
+    });
+  });
   video.onplay = () => (play.hidden = true);
   video.onended = () => {
     play.hidden = false;
     video.controls = false;
   };
-  document.querySelector("[data-watch]")?.addEventListener("click", start);
+
 }
 const localNav = [...document.querySelectorAll('.toc a[href^="#"]')];
 function updateHighlight() {
