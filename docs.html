@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Waypoint features, scenario settings, exports, troubleshooting, local deployment and simulation API reference.">
+  <meta name="description" content="Choose a role, explore its controls and learn what the simulator measures. Use the API reference for repeatable comparisons and deployment checks.">
   <title>User documentation · Waypoint</title>
   <link rel="icon" href="assets/waypoint.svg" type="image/svg+xml">
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,40 +18,51 @@
     <div class="wrap inside">
       <aside><nav class="toc" aria-label="On this page"><span>On this page</span>
         <a href="#start">Getting started</a>
-        <a href="#features">Features</a>
+        <a href="#features">Role features</a>
+        <a href="#operations">Simulation controls</a>
         <a href="#model">Reading estimates</a>
-        <a href="#evaluation">Compare and export</a>
+        <a href="#evaluation">Export and compare</a>
         <a href="#faq">Troubleshooting & FAQ</a>
         <a href="#api">API reference</a>
-        <a href="#deployment">Local deployment</a>
+        <a href="#deployment">Deployment and storage</a>
       </nav></aside>
       <article>
         <div class="eyebrow">Documentation</div>
         <h1>User guide</h1>
-        <p class="lead">Learn how cases move through the simulator, what the estimates mean and how to reproduce a routing comparison.</p>
-        <section id="start">
-          <h2>Getting started</h2>
-          <p>Follow the <a href="setup.html">installation walkthrough</a> to start the local server. The app opens in <strong>Overview</strong> under the name Kinetic Ambulance Flow. No sign-in is needed. On a small screen, open the navigation menu to switch views.</p>
-          <p>Choose <strong>Union Station → Find hospitals → Simulate pickup at this location</strong>. Watch the clock advance in Live operations. A completed handover means a simulated crew has finished transferring a patient to hospital staff. The <a href="workflow.html">workflow diagrams</a> show the automatic and manual paths.</p>
+        <p class="lead">Choose a role, explore its controls and learn what the simulator measures. Use the API reference for repeatable comparisons and deployment checks.</p>
+
+        <section id="start"><h2>Getting started</h2>
+          <p>Open <a href="https://kinetic-ambulance-flow.vercel.app/" target="_blank" rel="noopener">Kinetic Ambulance Flow</a> in a desktop browser. No sign-in is required. The role you choose determines the starting screen and sidebar. Use <strong>Change role</strong> to switch without opening a second tab.</p>
+          <p>For the main simulation, follow <strong>Dispatch → Overview → Union Station → Find hospitals → Simulate pickup at this location</strong>. Let the clock advance. A completed handover means a simulated crew has transferred a patient to hospital staff.</p>
+          <a class="textlink" href="setup.html#tutorial">Watch the step-by-step tutorial <i data-icon="arrow-right"></i></a>
         </section>
-        <section id="features"><h2>Features</h2>
-          <h3>Overview</h3>
-          <p>Pick a Toronto landmark or enter coordinates, then search. Compare the shortest drive with the lowest combined time. Select a destination to inspect it, and expand <strong>Why … min?</strong> to see the estimate. A Google Maps link opens external directions. It does not supply the travel times used here.</p>
-          <h3>Scenario builder</h3>
-          <p>Name the experiment and choose starting conditions. A seed is a number that lets you repeat a sequence of simulated cases. For your first run, keep the morning shift defaults and click <strong>Start simulation</strong>. To try another scenario, change one setting at a time.</p>
-          <div class="table" tabindex="0" role="region" aria-label="Scenario settings"><table><thead><tr><th>Setting</th><th>Default</th><th>What changes</th></tr></thead><tbody>
-            <tr><td>Duration and seed</td><td>4 hours, 42</td><td>Length and repeatability of a shift.</td></tr>
-            <tr><td>Transport limit and arrival rate</td><td>20, 28 per hour</td><td>How many cases can travel at once and how often pickups are attempted.</td></tr>
-            <tr><td>Hospital network</td><td>5 sites</td><td>Additional sites beyond the five Toronto locations are virtual.</td></tr>
-            <tr><td>Capacity and service time</td><td>2 slots, 18 min</td><td>Concurrent handovers and average time in each slot.</td></tr>
-            <tr><td>Reporting delay</td><td>0 min</td><td>How old the queue information is when making decisions.</td></tr>
-          </tbody></table></div>
-          <h3>Live operations</h3>
-          <p>Choose 1, 5 or 15 simulated minutes per second. <strong>Pause</strong> freezes the clock. <strong>Advance five minutes</strong> moves one step while paused. <strong>Add pickup</strong> schedules a case for the next minute. Only vehicles carrying a patient appear. Stop ends the run permanently.</p>
-          <p>For manual routing, enable <strong>Require dispatcher approval</strong> in Scenario builder. When a case appears, pause and click <strong>Review next</strong>. Compare time estimates and click <strong>Confirm</strong> on an eligible hospital. Resume to see the trip.</p>
-          <h3>Hospital network and incoming ambulances</h3>
-          <p>Inspect each simulated queue and occupied handover slots. Set capacity to zero to close a site to new handovers while active ones finish. Restore a positive value to reopen it. Reporting delay can postpone the effect on routing.</p>
-          <p>Open <strong>Incoming ambulances</strong> for confirmed trips, ordered by arrival time. Choose a hospital to see its list and the arrival timeline in 15-minute intervals. Estimates follow the simulation clock.</p>
+        <section id="features"><h2>Role features</h2>
+          <div class="table" tabindex="0" role="region" aria-label="Available pages by role"><table>
+            <thead><tr><th>Role</th><th>Starting view</th><th>Other sidebar views</th></tr></thead>
+            <tbody><tr><td>Driver</td><td>Directions</td><td>Overview, Live operations</td></tr>
+            <tr><td>Dispatch</td><td>Overview</td><td>Live operations, Hospital network, Incoming ambulances</td></tr>
+            <tr><td>Hospital</td><td>Incoming ambulances</td><td>Hospital network and individual hospital pages</td></tr></tbody>
+          </table></div>
+          <h3>Driver · Practice navigation</h3>
+          <p>The Directions map starts at Queen St W &amp; Spadina Ave. Choose one of five destinations, compare the two illustrative routes and click <strong>Start navigation</strong>. Watch the next turn, remaining distance and time update. Zoom or recenter with the map controls. Press <strong>End</strong> to reset early, or <strong>Done</strong> when the arrival screen appears.</p>
+          <p>The practice map uses its own clock and destination. To create a simulated case that appears in Live operations, use Overview.</p>
+          <h3>Dispatch · Compare hospitals</h3>
+          <p>Choose a Toronto landmark or enter coordinates and click <strong>Find hospitals</strong>. Compare the shortest drive and lowest total time. Expand <strong>Why … min?</strong> to inspect the estimate. Select <strong>Simulate pickup at this location</strong> to send the pickup point to the routing policy. Selecting a hospital in the comparison does not override that policy.</p>
+          <p><strong>Open directions to…</strong> sends the selected origin and destination to Google Maps in a new tab. Return to the app to choose <strong>Arrived at hospital</strong> or <strong>Cancel trip</strong>. After confirming, use <strong>New journey</strong> to reset. This optional action is separate from the built-in practice map and simulated dispatch.</p>
+          <h3>Hospital · View arrivals and capacity</h3>
+          <p>Incoming ambulances lists confirmed trips in order of arrival. Click a hospital name in <strong>By hospital</strong> to inspect its next four 15-minute windows, vehicle IDs, arrival times and simulated care levels. Before a run, five example vehicles populate this view. Sites labelled Virtual are fictional.</p>
+          <p>With a run loaded, <strong>Hospital network</strong> shows inbound units, queue length, occupied slots and completions. Set handover capacity to zero to close a site to new handovers. Active transfers finish. Restore a positive value to reopen it.</p>
+        </section>
+        <section id="operations"><h2>Simulation controls</h2>
+          <p>In <strong>Live operations</strong>, the map and activity table show only vehicles carrying patients. The default morning shift begins at 08:00 with five hospitals. Other synthetic pickups continue throughout the run.</p>
+          <ul>
+            <li><strong>Play and Pause</strong> start or freeze the clock. Choose 1, 5 or 15 simulated minutes per second. While paused, select <strong>Advance five minutes</strong> to inspect the next interval.</li>
+            <li><strong>Add pickup</strong> schedules an extra fictional case for the next simulated minute. If no vehicle is available, wait for a handover.</li>
+            <li><strong>Destination policy</strong> controls future assignments. Coordinated considers travel plus projected offload. Nearest eligible chooses the shortest eligible drive.</li>
+            <li><strong>Dispatcher approval</strong> lets you choose manually. Enable it before adding a pickup, advance the clock and press <strong>Review next</strong>. Compare the eligible options and click <strong>Confirm</strong>. Press Play to continue.</li>
+            <li><strong>Stop run</strong> ends the simulation. To start another one, return to Overview and simulate a pickup.</li>
+          </ul>
+          <a href="workflow.html#dispatch" class="textlink">See the decision path <i data-icon="arrow-right"></i></a>
         </section>
         <section id="model"><h2>Reading estimates</h2>
           <p><strong>Offload</strong> measures the time from hospital arrival until handover finishes. A posted emergency department (ED) wait measures a different process. Waypoint displays it for context and gives it zero weight in routing.</p>
@@ -59,26 +70,27 @@
           <p>During a run, the simulator takes the larger of the historical baseline and the configured service time, then adds the projected extra queue delay at arrival. The forecast uses reported capacity, handover releases and confirmed inbound cases. Actual simulated service varies by case.</p>
           <p>Travel is a straight-line distance estimate adjusted for indirect routes, with a three-minute minimum. It excludes live traffic, response time before pickup and time at the scene.</p>
         </section>
-        <section id="evaluation"><h2>Compare and export</h2>
-          <p>In <strong>Evaluation</strong>, select the current configuration or a saved scenario, choose 3, 5 or 10 seeds, then click <strong>Run comparison</strong>. For each seed, the nearest eligible and coordinated policies see matching demand and one shared ED snapshot. The comparison excludes pickups and capacity changes added during an interactive run.</p>
-          <p>Compare mean travel plus offload, then check <strong>P90</strong>, the delay at or below which 90% of completed cases fall. Always check unfinished counts. Averages exclude those cases and can make a short shift look faster.</p>
-          <p><strong>Download CSV</strong> saves the policy results. <strong>Export run</strong> saves a JSON record of the active simulation, including events, configuration and metrics. Keep the scenario and seed with any bug report.</p>
+        <section id="evaluation"><h2>Export and compare</h2>
+          <p>Use <strong>Export run</strong> in Live operations to save a JSON file containing settings, events and metrics. Export before leaving, since the hosted app uses memory storage. The file is a record of the run and cannot be imported through the interface.</p>
+          <p>For a repeatable comparison, use <code>POST /api/runs/compare</code> with the example configuration below under <code>config</code> and an array such as <code>"seeds":[42,43,44]</code>. Each policy receives the same simulated demand and one shared ED snapshot. Interactive changes made during a run are excluded.</p>
+          <p>Check mean travel plus offload and the P90, the delay at or below which 90% of completed cases fall. Check unfinished cases as well. Averages include only completed cases, which can make short runs look faster.</p>
         </section>
         <section id="faq"><h2>Troubleshooting and FAQ</h2>
-          <details><summary>The site opens, but where is the simulator?</summary><p>This site contains the guide and videos. Run the application on your computer using the <a href="setup.html">setup guide</a>. Open the address printed by the development server. It normally ends in port 5173.</p></details>
-          <details><summary>Why are the install or startup commands failing?</summary><p>Verify Node 24 and run the <a href="setup.html#packages">compatibility install</a> in the folder that contains package.json. Keep the optional packages. If a port is busy, use the address printed by the terminal. For a database error, stop the server and check the <a href="setup.html#database">local migration</a>. Restart and test both health and scenarios.</p></details>
-          <details><summary>Why can’t I find my pickup?</summary><p>Use one of the five listed landmarks, or enter latitude and longitude separated by a comma. The supported area spans 43.63 to 43.74 latitude and −79.49 to −79.29 longitude. Try <code>43.6453, -79.3806</code>.</p></details>
-          <details><summary>Why is an ambulance missing from Incoming?</summary><p>Only confirmed trips still on the way appear. Look in Live operations for a pending approval, a waiting patient or a completed handover. If the clock is paused after Add pickup, advance it once. Very short trips can finish between checks.</p></details>
-          <details><summary>What if a wait time or route is missing?</summary><p>The optional emergency department feed can be unavailable. Cached readings may remain available, and simulated offload still works independently. When travel is missing, Overview orders hospitals by offload alone and assumes immediate arrival for queue projections.</p></details>
-          <details><summary>Why does a saved run fail to load or change?</summary><p>Close duplicate tabs and refresh to get the latest revision. Retry once. Start a new scenario if the run has ended or was created with an older model. Use the same local folder and browser to restore a previous workspace.</p></details>
-          <details><summary>Can I use these results for real dispatch?</summary><p>No. The vehicles, capacity, care capabilities and queues are synthetic. Travel is a distance estimate. The beta has no connection to emergency dispatch or live ambulance feeds. Use only fictional cases.</p></details>
+          <details><summary>Why does my screen look different from the promotional video?</summary><p>The original tour predates the role selector. Choose Dispatch → Overview for the hospital comparison. Use the <a href="setup.html#tutorial">current walkthrough</a> for the three roles. Scenario builder and Evaluation are absent from the current role menus. The API still supports saved configurations and policy comparisons.</p></details>
+          <details><summary>How do I switch roles or get back to a view?</summary><p>Use Change role at the bottom of the sidebar. Open the navigation menu first on smaller screens. If the previous view is available to the new role, it can reopen. Select the page you want by name. Use a desktop browser for the full Directions map.</p></details>
+          <details><summary>Why are five ambulances visible before I start?</summary><p>Hospital shows a built-in example when no run is loaded. Look for AMB-M1 through AMB-M5. Select a name in By hospital to explore the example. To see simulated trips from your own pickup, start in Dispatch and switch roles in the same tab.</p></details>
+          <details><summary>Why can’t I find my pickup?</summary><p>Choose a listed landmark or enter latitude and longitude separated by a comma. Supported coordinates span latitude 43.63–43.74 and longitude −79.49 to −79.29. Try <code>43.6453, -79.3806</code>.</p></details>
+          <details><summary>Why is my trip missing from Incoming ambulances?</summary><p>The list shows confirmed destinations while the vehicle is en route. Check Live operations for pending approval, a queued patient or a finished transfer. Practice drives and external map links never create inbound trips.</p></details>
+          <details><summary>What happens if a reading or route is missing?</summary><p>Posted ED waits can be unavailable. The model can still use its historical inputs. If travel is missing, Overview ranks by offload alone and assumes immediate arrival for queue projections.</p></details>
+          <details><summary>What if I see a connection error or a lost run?</summary><p>Select Retry connection, then check <a href="https://kinetic-ambulance-flow.vercel.app/api/health">server health</a>. Close duplicate tabs if the revision changed. If the run is missing, stopped or completed, choose Dispatch → Overview and start a new pickup. In-memory runs can disappear after an instance change. Keep a JSON export of results you need.</p></details>
+          <details><summary>Can I use the app for a real emergency?</summary><p>No. Waypoint is a research simulation. Locations, routes, care needs, capacity and queues are illustrative or simulated. Never enter private patient information or use the app to make a clinical or dispatch decision.</p></details>
           <a href="contribute.html" class="textlink">Report a different problem <i data-icon="arrow-right"></i></a>
         </section>
         <section id="api"><h2>API reference</h2>
-          <p>Use the local base URL <code>http://127.0.0.1:5173/api/</code>. Read requests return JSON. Send JSON bodies with <code>Content-Type: application/json</code>. The server rejects cross-origin browser writes. The middle dot (·) separates alternative endpoints.</p>
+          <p>Check the <a href="https://kinetic-ambulance-flow.vercel.app/api/health">deployed health endpoint</a> or run the examples below on your own machine. Use the local base URL <code>http://127.0.0.1:5173/api/</code>. Read requests return JSON. Send JSON bodies with <code>Content-Type: application/json</code>. The server rejects cross-origin browser writes. The middle dot (·) separates alternative endpoints.</p>
           <pre><code>curl http://127.0.0.1:5173/api/health</code></pre>
-          <pre><code>{"ok":true,"mode":"simulation","travelSource":"Estimated simulation travel"}</code></pre>
-          <div class="table" tabindex="0" role="region" aria-label="API endpoints"><table><thead><tr><th>Method</th><th>Path after /api/</th><th>Purpose</th></tr></thead><tbody><tr><td>GET</td><td><code>health</code></td><td>Simulation mode and travel source.</td></tr>
+          <pre><code>{"ok":true,"mode":"simulation","storage":"memory","travelSource":"Estimated simulation travel"}</code></pre>
+          <div class="table" tabindex="0" role="region" aria-label="API endpoints"><table><thead><tr><th>Method</th><th>Path after /api/</th><th>Purpose</th></tr></thead><tbody><tr><td>GET</td><td><code>health</code></td><td>Simulation mode, storage provider and travel source.</td></tr>
 <tr><td>GET</td><td><code>hospitals · ed-data</code></td><td>Hospital estimates or a timestamped ED snapshot.</td></tr>
 <tr><td>GET</td><td><code>travel?lat=43.6453&lng=-79.3806</code></td><td>Estimated minutes by hospital ID.</td></tr>
 <tr><td>GET / POST</td><td><code>scenarios</code></td><td>List configurations or save the JSON below. GET scenarios/{id} reads one.</td></tr>
@@ -108,16 +120,20 @@
 }</code></pre>
           <p>Read the new run’s <code>id</code> and <code>revision</code>. For a run at revision 0, POST the following body to <code>runs/{id}/control</code>. Use the returned revision on the next write.</p>
           <pre><code>{"revision":0,"action":"step","minutes":5}</code></pre>
-          <p><strong>400</strong> means invalid input. Check the JSON and bounds. <strong>403</strong> indicates a cross-origin write. <strong>404</strong> means the path or ID was not found. For <strong>409</strong>, reload the state or start a new run if the previous one ended. For <strong>500/503</strong>, check the local database binding and migration.</p>
+          <p><strong>400</strong> means invalid input. Check the JSON and bounds. <strong>403</strong> indicates a cross-origin write. <strong>404</strong> means the path or ID was not found. For <strong>409</strong>, reload the state or start a new run if the previous one ended. For <strong>500</strong>, retry the request and check the server’s storage configuration if you operate the deployment.</p>
         </section>
-        <section id="deployment"><h2>Local deployment</h2>
-          <p>The supported beta setup runs the browser interface, Worker and D1 emulator on one computer. Keep the server on localhost. The static website hosts the guides and videos. The application needs the Worker and database to run.</p>
-          <p>To verify a development checkout, run these commands in <code>ambulance-flow</code> after the <a href="setup.html">local setup</a>. Use a separate terminal for the build after stopping the development server. The final command launches a Wrangler preview. Open the address it prints and keep the terminal running.</p>
+        <section id="deployment"><h2>Deployment and storage</h2>
+          <p>GitHub Pages hosts this static guide. The separate <a href="https://kinetic-ambulance-flow.vercel.app/">Vercel deployment</a> serves the Next.js app and API. For a local test, use the <a href="setup.html#local">installation guide</a>. Run these checks in <code>ambulance-flow</code>.</p>
           <pre><code>npm test
-npm run typecheck
-npm run build
-npm start</code></pre>
-          <a href="architecture.html" class="textlink">View the architecture <i data-icon="arrow-right"></i></a>
+npm run typecheck</code></pre>
+          <h3>Deploy your own instance</h3>
+          <ol>
+            <li>Import your fork of <a href="https://github.com/dcsil/Hospital_Coordination">Hospital_Coordination</a> into Vercel. Set the project root to <code>ambulance-flow</code> and the framework to Next.js.</li>
+            <li>Use <code>npm ci --include=dev --include=optional</code> for installation. Set the Next.js build command to <code>npx next build</code>. The repository’s <code>npm run dev</code> script uses vinext for local development.</li>
+            <li>Leave <code>DATABASE_URL</code> unset for memory storage. To persist data, configure a Neon Postgres connection string as a private server environment variable. The adapter creates missing tables on first use and needs permission to create them.</li>
+            <li>Deploy and open <code>/api/health</code>. Check for <code>memory</code> or <code>postgres</code> in the storage field. Check <code>/api/scenarios</code> for a JSON list, then create a test pickup to confirm writes. If this fails, check server logs and database permissions.</li>
+          </ol>
+          <p>Use fictional input for every deployment. Role selection changes the interface and does not isolate users’ data. <a href="architecture.html">Review the architecture diagram</a>.</p>
         </section>
       </article>
     </div>

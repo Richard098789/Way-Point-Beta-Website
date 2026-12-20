@@ -1,31 +1,25 @@
 # Waypoint beta website
 
-[Open the beta website](https://richard098789.github.io/Way-Point-Beta-Website/) for the [Team Kinetic ambulance simulator](https://github.com/dcsil/Hospital_Coordination). The application calls its workspace Kinetic Ambulance Flow. This site uses the public product name Waypoint.
+[Launch Kinetic Ambulance Flow](https://kinetic-ambulance-flow.vercel.app/) · [Open the website](https://richard098789.github.io/Way-Point-Beta-Website/) · [Report an issue](https://github.com/Richard098789/Way-Point-Beta-Website/issues/new/choose)
 
-## Preview
+This repository hosts the public guide to Team Kinetic’s [ambulance simulator](https://github.com/dcsil/Hospital_Coordination). GitHub Pages serves the guide from the root of `main`. Vercel serves the separate Next.js application and its API.
 
-From this folder, run `npx serve@14 -l tcp://127.0.0.1:4910` and open http://127.0.0.1:4910/. Pick a different port if it is already in use. No frontend build step or API keys are required. Use a local HTTP server to test video seeking and caption tracks.
+## Try the beta
 
-The simulator runs separately on port 5173. See the [setup guide](https://richard098789.github.io/Way-Point-Beta-Website/setup.html) for installation and local database initialization.
+Choose Driver for a practice route, Dispatch to simulate a pickup, or Hospital to review arrival windows. Without a loaded run, Hospital displays sample vehicles. Use fictional data only. Export your run before leaving because the hosted beta uses in-memory storage.
 
-## Files
+## Preview this site
 
-- `index.html` contains the introduction and 88-second product tour.
-- `setup.html` includes the narrated installation and first-use tutorial, plus copyable commands.
-- `workflow.html` and `architecture.html` contain original responsive diagrams.
-- `docs.html` contains the feature guide, troubleshooting, local deployment and API reference.
-- `contribute.html` links to the feedback forms in `.github/ISSUE_TEMPLATE/` and the two repository policies.
-- `assets/` holds the shared styles, navigation, icons, illustration and local font files. Font and icon licenses are included there.
-- `media/` holds H.264/AAC videos, poster images and English WebVTT captions.
+From the repository root run `npx serve@14 -l tcp://127.0.0.1:4910` and open http://127.0.0.1:4910/. The site requires no build. Use HTTP to test chapter seeking and English WebVTT captions. To run the app itself, follow the [separate installation guide](https://richard098789.github.io/Way-Point-Beta-Website/setup.html#local).
 
-## Release checks
+## Maintenance
 
-1. Confirm the setup and videos match the application revision intended for release. This version was verified against [3066f08](https://github.com/dcsil/Hospital_Coordination/tree/3066f0864947711c70931dd7aed5b3586f2eed04/ambulance-flow).
-2. Review the contribution policy, conduct policy and GitHub forms. The forms target this website repository and appear on GitHub once the files reach its default branch.
-3. For GitHub Pages use branch `main` and folder `/(root)`. The site uses relative asset paths and includes `.nojekyll`.
-4. After a real external report, replace the pending paragraph in `contribute.html#evidence` with permanent links to the issue, team comment and resolution or deferral. Verify all three links signed out.
-5. Check captions, video seeking, mobile navigation, the copy buttons and the published feedback links.
+- `index.html` links to the Vercel app and retains the original promotional tour of the earlier interface.
+- `setup.html` contains the chaptered role tutorial and optional local setup. Update chapter times with the recording.
+- `workflow.html` and `architecture.html` show the roles, data flows, server memory and optional Neon Postgres.
+- `docs.html` covers all three role menus, troubleshooting, API requests and Vercel deployment.
+- `contribute.html` links to GitHub Issues, the two YAML forms and repository policies. Replace the pending notice in `#evidence` with direct links to the external issue, team reply and resolution or deferral once available.
 
-## Media
+The current walkthrough was recorded from [source revision b1473f0](https://github.com/dcsil/Hospital_Coordination/tree/b1473f0c1d2c2d9bdcf7aa3536ba945da27f06c0/ambulance-flow) running locally, with synthetic cases and a terminal walkthrough. The tutorial and original promotion use Kokoro narration (af_heart). The Toronto illustration was AI-generated. Local fonts and icons include their licenses in `assets/`.
 
-The videos show the application running locally with synthetic cases. The tutorial also displays the commands and output from a clean installation. Narration uses Kokoro with the af_heart voice. The Toronto illustration is AI-generated. All media is served locally by the site.
+Before publishing, check the launch link, role labels, setup commands, health response, media and GitHub forms. Keep `.nojekyll` at the repository root.
