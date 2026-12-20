@@ -20,7 +20,7 @@ header.innerHTML = `<div class="wrap bar">${logo}<nav id="navigation" aria-label
   <button id="toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation"><i data-icon="menu"></i><i data-icon="x"></i></button></div>`;
 document.querySelector("#footer").innerHTML = `<div class="wrap">
   <div class="footer-top">${logo}<nav aria-label="Footer">${links}</nav></div>
-  <div class="byline"><span>© Team Kinetic · <a href="https://github.com/dcsil/Hospital_Coordination">Application source</a></span><span>Research simulation only. Never use for clinical care or live dispatch.</span></div></div>`;
+  <div class="byline"><span>© Team Kinetic · <a href="https://github.com/dcsil/Hospital_Coordination">Application source</a></span><span>Research simulation only.</span></div></div>`;
 const toggle = document.querySelector("#toggle");
 function setOpen(open) {
   toggle.setAttribute("aria-expanded", String(open));
