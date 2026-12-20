@@ -25,6 +25,25 @@
           <a class="button" href="setup.html#tutorial"><i data-icon="circle-play"></i> Watch tutorial</a>
         </div>
       </div>
+      <!-- Tint only the saturated route and location pin, leaving the city and vehicle intact. -->
+      <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+        <defs>
+          <filter id="route-accent" color-interpolation-filters="sRGB">
+            <feColorMatrix in="SourceGraphic" result="routeMask" values="
+              0 0 0 0 0
+              0 0 0 0 0
+              0 0 0 0 0
+              0 -6 6 0 -1"/>
+            <feColorMatrix in="SourceGraphic" result="green" values="
+              1 -.1 .1 0 0
+              0 .85 .15 0 0
+              0 .95 .05 0 0
+              0 0 0 1 0"/>
+            <feComposite in="green" in2="routeMask" operator="in"/>
+            <feComposite in2="SourceGraphic" operator="over"/>
+          </filter>
+        </defs>
+      </svg>
       <img class="city" src="assets/toronto.webp" width="1536" height="1024" fetchpriority="high" alt="Illustration of an ambulance route between a Toronto pickup point and a hospital">
     </section>
     <section class="shortcuts" aria-label="Explore Waypoint">

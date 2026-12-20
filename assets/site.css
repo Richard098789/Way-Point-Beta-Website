@@ -11,12 +11,12 @@
   font-display: swap;
 }
 :root {
-  --ink: #101d39;
-  --copy: #4a5971;
-  --line: #dee5f1;
-  --blue: #2059ef;
-  --mist: #f5f8fd;
-  --pale: #eaf1ff;
+  --ink: #152b24;
+  --copy: #475c54;
+  --line: #dbe5df;
+  --accent: #235D48;
+  --mist: #f5f8f6;
+  --pale: #e5f1ea;
   --max: 1220px;
   --head: 78px;
 }
@@ -71,7 +71,7 @@ li {
   color: var(--copy);
 }
 a {
-  color: var(--blue);
+  color: var(--accent);
   text-decoration: none;
 }
 a:hover {
@@ -127,7 +127,7 @@ h3 {
   top: 0;
   z-index: 5;
   background: rgba(255, 255, 255, 0.97);
-  border-bottom: 1px solid #e9edf4;
+  border-bottom: 1px solid #e5ece7;
 }
 .bar,
 .footer-top,
@@ -163,7 +163,7 @@ nav {
 }
 nav a {
   font-size: 15px;
-  color: #394863;
+  color: #354c42;
   font-weight: 540;
   position: relative;
   display: flex;
@@ -172,7 +172,7 @@ nav a {
 }
 nav a:hover,
 nav [aria-current] {
-  color: var(--blue);
+  color: var(--accent);
 }
 nav a:hover,
 .logo:hover,
@@ -188,12 +188,12 @@ nav a:hover,
   width: 100%;
   height: 3px;
   border-radius: 3px;
-  background: var(--blue);
+  background: var(--accent);
 }
 .button,
 #toggle,
 .copy {
-  border: 1px solid #d5ddea;
+  border: 1px solid #cedcd4;
   background: white;
   color: var(--ink);
   border-radius: 10px;
@@ -205,23 +205,23 @@ nav a:hover,
 .button {
   height: 53px;
   padding: 0 23px;
-  box-shadow: 0 2px 4px #182d5c08;
+  box-shadow: 0 2px 4px #16372908;
   transition: 0.2s;
 }
 .button:hover,
 #toggle:hover {
   background: var(--mist);
-  border-color: #a5b5cf;
+  border-color: #98b4a7;
 }
 .primary {
   color: white;
-  background: var(--blue);
-  border-color: var(--blue);
-  box-shadow: 0 4px 10px #1552f020;
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 4px 10px #235d4820;
 }
 .primary:hover {
-  background: #1049d8;
-  border-color: #1049d8;
+  background: #194535;
+  border-color: #194535;
 }
 .github {
   height: 42px;
@@ -230,7 +230,7 @@ nav a:hover,
   gap: 9px;
 }
 .github i:last-child {
-  color: #617087;
+  color: #586f65;
   font-size: 13px;
 }
 #toggle,
@@ -256,7 +256,7 @@ nav a:hover,
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  color: var(--blue);
+  color: var(--accent);
   font-weight: 650;
   font-size: 13px;
 }
@@ -265,15 +265,15 @@ nav a:hover,
   gap: 9px;
   border-radius: 30px;
   line-height: 1.45;
-  background: #edf4ff;
-  border: 1px solid #d7e6ff;
+  background: #eaf4ee;
+  border: 1px solid #cfe4d7;
 }
 .badge span {
   height: 7px;
   width: 7px;
   border-radius: 100%;
-  background: #285ffa;
-  box-shadow: 0 0 0 3px #dbe8ff;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px #cde6d8;
 }
 .hero h1 {
   font-size: clamp(46px, 4.64vw, 66px);
@@ -284,7 +284,7 @@ nav a:hover,
 }
 em {
   font-style: normal;
-  color: var(--blue);
+  color: var(--accent);
 }
 .intro p {
   max-width: 500px;
@@ -302,6 +302,7 @@ em {
   margin-left: 6px;
 }
 .city {
+  filter: url(#route-accent);
   position: absolute;
   right: -5.5%;
   width: 60%;
@@ -310,7 +311,7 @@ em {
 }
 .shortcuts {
   background: var(--mist);
-  border-block: 1px solid #e6edf8;
+  border-block: 1px solid #e3ece6;
   padding: 42px 0;
 }
 .cards {
@@ -324,7 +325,7 @@ em {
   padding: 25px 25px 26px;
   border-radius: 16px;
   border: 1px solid var(--line);
-  box-shadow: 0 3px 6px #0c255605;
+  box-shadow: 0 3px 6px #16372905;
   background: white;
   color: var(--ink);
   transition:
@@ -334,8 +335,8 @@ em {
 }
 .cards a:hover {
   transform: translateY(-4px);
-  border-color: #b7cdf9;
-  box-shadow: 0 10px 24px #16449b10;
+  border-color: #a2c7b4;
+  box-shadow: 0 10px 24px #235d4810;
 }
 .tile {
   width: 48px;
@@ -344,17 +345,17 @@ em {
   background: var(--pale);
   display: grid;
   place-items: center;
-  color: var(--blue);
+  color: var(--accent);
   font-size: 21px;
 }
 .cards a > i {
   position: absolute;
   right: 23px;
   top: 26px;
-  color: #75839b;
+  color: #687f74;
 }
 .cards a:hover > i {
-  color: var(--blue);
+  color: var(--accent);
 }
 .cards h2,
 .option h2 {
@@ -382,7 +383,7 @@ em {
 }
 .eyebrow:before {
   content: "";
-  background: var(--blue);
+  background: var(--accent);
   height: 2px;
   width: 24px;
 }
@@ -399,9 +400,9 @@ em {
   position: relative;
   aspect-ratio: 16/9;
   border-radius: 16px;
-  background: #101d39;
+  background: #152b24;
   overflow: hidden;
-  box-shadow: 0 12px 38px #172e6017;
+  box-shadow: 0 12px 38px #18372c17;
   border: 1px solid var(--line);
 }
 video {
@@ -413,7 +414,7 @@ video {
   position: absolute;
   inset: 0;
   border: 0;
-  background: #0b21462e;
+  background: #0e271e2e;
 }
 .movie:has(.cover:not([hidden])) video {
   pointer-events: none;
@@ -421,7 +422,7 @@ video {
 .cover span {
   display: grid;
   place-items: center;
-  background: var(--blue);
+  background: var(--accent);
   color: white;
   box-shadow: 0 0 0 9px #ffffff40;
   width: 68px;
@@ -444,7 +445,7 @@ video {
 .callout {
   padding: 35px 42px;
   border-radius: 18px;
-  background: #edf4ff;
+  background: #eaf4ee;
 }
 .callout h2 {
   font-size: 26px;
@@ -458,9 +459,9 @@ video {
   padding: 36px 0 28px;
 }
 .byline {
-  border-top: 1px solid #e8edf5;
+  border-top: 1px solid #e4ece7;
   font-size: 13px;
-  color: #566680;
+  color: #51685d;
   padding: 21px 0 32px;
 }
 
@@ -485,7 +486,7 @@ video {
 .toc span {
   margin: 0 0 14px 14px;
   text-transform: uppercase;
-  color: #66758d;
+  color: #5b7167;
   letter-spacing: 0.105em;
   font-size: 12px;
   font-weight: 700;
@@ -497,12 +498,12 @@ video {
   font-size: 14px;
   line-height: 1.5;
   border-radius: 8px;
-  color: #4f5d74;
+  color: #475d53;
 }
 .toc a:hover,
 .toc a.current {
   background: var(--pale);
-  color: #174cce;
+  color: var(--accent);
 }
 article {
   min-width: 0;
@@ -544,7 +545,7 @@ article ol {
 }
 article li::marker {
   font-weight: 700;
-  color: var(--blue);
+  color: var(--accent);
 }
 article .movie {
   margin-top: 23px;
@@ -572,15 +573,15 @@ article .textlink {
   place-items: center;
   border-radius: 12px;
   background: var(--pale);
-  color: var(--blue);
+  color: var(--accent);
   font:
     700 18px Inter,
     sans-serif;
 }
 code,
 kbd {
-  background: #eff3fa;
-  color: #284069;
+  background: #ecf3ee;
+  color: #254d3c;
   border-radius: 5px;
   padding: 2px 5px;
   font:
@@ -589,10 +590,10 @@ kbd {
 }
 pre {
   position: relative;
-  background: #101f3a;
+  background: #142b23;
   border-radius: 12px;
   margin: 19px 0;
-  color: #e6f3ff;
+  color: #e7f5ee;
   padding: 21px 58px 21px 22px;
   font-size: 15px;
   line-height: 1.65;
@@ -687,7 +688,7 @@ summary:after {
   content: "+";
   position: absolute;
   right: 5px;
-  color: var(--blue);
+  color: var(--accent);
   font-size: 22px;
   line-height: 1;
 }
@@ -699,7 +700,7 @@ details p {
 }
 .note {
   padding: 16px 20px;
-  border-left: 3px solid var(--blue);
+  border-left: 3px solid var(--accent);
   border-radius: 0 12px 12px 0;
   background: var(--mist);
 }
@@ -747,7 +748,7 @@ details p {
   content: "";
   width: 10px;
   height: 10px;
-  background: var(--blue);
+  background: var(--accent);
   border-radius: 50%;
 }
 .legend span:nth-child(2):before {
@@ -777,7 +778,7 @@ details p {
   top: 32px;
   bottom: -24px;
   left: 21px;
-  border-left: 2px dashed #adc2fa;
+  border-left: 2px dashed #99bdaa;
 }
 .marker {
   position: absolute;
@@ -786,7 +787,7 @@ details p {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: var(--blue);
+  background: var(--accent);
   color: white;
   box-shadow: 0 0 0 6px white;
   z-index: 1;
@@ -802,7 +803,7 @@ details p {
 }
 .stage small {
   font: 650 14px Inter;
-  color: var(--blue);
+  color: var(--accent);
   letter-spacing: 0.02em;
 }
 .duo {
@@ -811,13 +812,13 @@ details p {
 .duo > div,
 .fork span {
   padding: 15px 17px;
-  background: #f0f5ff;
+  background: #eef5f0;
   border-radius: 10px;
 }
 .duo b,
 .fork b {
   display: block;
-  color: #1952d5;
+  color: var(--accent);
   font-size: 14px;
   margin-bottom: 4px;
 }
@@ -848,7 +849,7 @@ details p {
 .fork strong {
   display: inline-block;
   padding: 7px 16px;
-  border: 1px solid #d7e2ef;
+  border: 1px solid #d6e5dc;
   border-radius: 35px;
 }
 .fork > div {
@@ -863,26 +864,26 @@ details p {
 .fork span:after {
   content: "↓";
   display: block;
-  color: var(--blue);
+  color: var(--accent);
   font-weight: 700;
 }
 .diagram {
   margin-top: 23px;
   padding: 30px;
   background-color: var(--mist);
-  background-image: radial-gradient(#cfdcf3 0.8px, transparent 0.9px);
+  background-image: radial-gradient(#c5ddcf 0.8px, transparent 0.9px);
   background-size: 15px 15px;
 }
 .node {
   padding: 16px 20px;
   background: white;
-  border: 1px solid #cad9f5;
+  border: 1px solid #c4dccf;
   border-radius: 11px;
   gap: 16px;
   text-align: left;
 }
 .node i {
-  color: var(--blue);
+  color: var(--accent);
   font-size: 21px;
 }
 .node b,
@@ -900,7 +901,7 @@ figcaption {
   justify-content: center;
   min-height: 56px;
   text-align: center;
-  color: #2352a9;
+  color: var(--accent);
   font-size: 13px;
   font-weight: 600;
   position: relative;
@@ -912,7 +913,7 @@ figcaption {
   position: absolute;
   height: 10px;
   width: 2px;
-  background: #94b4ff;
+  background: #83ac96;
   left: 50%;
   top: 0;
 }
@@ -923,15 +924,15 @@ figcaption {
 .boundary,
 .external {
   padding: 20px;
-  background: #e4edff;
-  border: 1px solid #bfd1fa;
+  background: #e2eee7;
+  border: 1px solid #b5d4c2;
   border-radius: 12px;
 }
 .boundary > strong,
 .external > span {
   display: block;
   margin-bottom: 14px;
-  color: #1946a7;
+  color: var(--accent);
   font-size: 14px;
 }
 .branches {
@@ -1023,7 +1024,7 @@ figcaption {
     background: white;
     padding: 10px 5% 19px;
     border-block: 1px solid var(--line);
-    box-shadow: 0 15px 30px #162c5412;
+    box-shadow: 0 15px 30px #19382a12;
   }
   .bar nav a {
     padding: 12px 13px;
@@ -1366,7 +1367,7 @@ article :is(p, li) a:hover {
     sans-serif;
   color: white;
   padding: 4px 9px;
-  background: #0c1931dd;
+  background: #10271ddd;
   border-radius: 6px;
 }
 
@@ -1390,8 +1391,8 @@ article :is(p, li) a:hover {
   border: 1px solid var(--line);
   border-radius: 10px;
 }
-.chapters button:hover { background: var(--pale); border-color: #a7c0fc; }
-.chapters time { display: block; font-size: 12px; color: var(--blue); font-variant-numeric: tabular-nums; }
+.chapters button:hover { background: var(--pale); border-color: #9cbcae; }
+.chapters time { display: block; font-size: 12px; color: var(--accent); font-variant-numeric: tabular-nums; }
 .instructions li { padding-left: 6px; }
 .journey { margin-top: 26px; }
 .stage h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; }
