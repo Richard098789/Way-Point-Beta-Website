@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Install the simulator, initialize local D1 storage and complete a pickup.">
+  <meta name="description" content="Open Kinetic Ambulance Flow in a desktop browser. No account, installation or API key is needed. For a first run, choose Dispatch and use a fictional pickup.">
   <title>Setup guide · Waypoint</title>
   <link rel="icon" href="assets/waypoint.svg" type="image/svg+xml">
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,78 +18,77 @@
     <div class="wrap inside">
       <aside><nav class="toc" aria-label="On this page"><span>On this page</span>
         <a href="#tutorial">Video walkthrough</a>
-        <a href="#check">1. Check your tools</a>
-        <a href="#clone">2. Download the simulator</a>
-        <a href="#packages">3. Install dependencies</a>
-        <a href="#config">4. Configure local storage</a>
-        <a href="#database">5. Create the database tables</a>
-        <a href="#launch">6. Start the server</a>
-        <a href="#verify">7. Verify setup</a>
-        <a href="#pickup">8. First pickup</a>
+        <a href="#first">First pickup</a>
+        <a href="#roles">Try another role</a>
+        <a href="#local">Local installation</a>
+        <a href="#verify">Check the server</a>
       </nav></aside>
       <article>
         <div class="eyebrow">Getting started</div>
-        <h1>Run Waypoint locally</h1>
-        <p class="lead">Install the Toronto simulator on your computer. Use synthetic cases only. This beta is for research and teaching.</p>
+        <h1>Start your first simulation</h1>
+        <p class="lead">Open Kinetic Ambulance Flow in a desktop browser. No account, installation or API key is needed. For a first run, choose Dispatch and use a fictional pickup.</p>
+
+        <div class="actions"><a class="button primary" href="https://kinetic-ambulance-flow.vercel.app/" target="_blank" rel="noopener">Launch app <i data-icon="arrow-up-right"></i></a><a href="#local" class="button">Install locally <i data-icon="arrow-down"></i></a></div>
         <section id="tutorial">
-          <h2>Installation and first run</h2>
-          <p>Follow the narrated walkthrough from a clean checkout to a completed handover and CSV export. Pause at each terminal command to follow along.</p>
+          <h2>Walk through all three roles</h2>
+          <p>Follow a practice drive, inspect sample arrivals and run a pickup through handover. Select a chapter below the video to jump to a task.</p>
           <figure class="movie">
-  <video controls playsinline preload="none" poster="media/guide.jpg" aria-label="Installation and first run">
+  <video controls playsinline preload="none" poster="media/guide.jpg" aria-label="Driver, Dispatch and Hospital walkthrough">
     <source src="media/guide.mp4" type="video/mp4">
     <track kind="captions" src="media/guide.vtt" label="English" srclang="en">
-    <a href="media/guide.mp4">Download Installation and first run</a>
+    <a href="media/guide.mp4">Download Driver, Dispatch and Hospital walkthrough</a>
   </video>
-  <button type="button" class="cover" aria-label="Play Installation and first run" data-play><span><i data-icon="play"></i></span><small>3:17</small></button>
+  <button type="button" class="cover" aria-label="Play Driver, Dispatch and Hospital walkthrough" data-play><span><i data-icon="play"></i></span><small>3:25</small></button>
 </figure>
+          <div class="chapters" role="group" aria-label="Tutorial chapters">
+            <button type="button" data-seek="11.7"><time>0:11</time>Driver directions</button>
+            <button type="button" data-seek="61.4"><time>1:01</time>Sample arrivals</button>
+            <button type="button" data-seek="80.1"><time>1:20</time>Dispatch a pickup</button>
+            <button type="button" data-seek="124.5"><time>2:04</time>Track arrivals</button>
+            <button type="button" data-seek="142.5"><time>2:22</time>Complete handover</button>
+            <button type="button" data-seek="170.8"><time>2:50</time>Local installation</button>
+          </div>
           <a href="media/guide.mp4" class="textlink" download><i data-icon="download"></i> Download tutorial (MP4)</a>
         </section>
-        <section id="check" class="step">
-          <h2><span>1</span>Check your tools</h2>
-          <p>Install <a href="https://git-scm.com/downloads">Git</a> and <a href="https://nodejs.org/en/download">Node.js 24 LTS</a> with npm. Use a modern desktop browser and an internet connection for the download. Open Terminal or Command Prompt in a new working folder.</p>
+        <section id="first"><h2 id="pickup">Dispatch a pickup</h2>
+          <ol class="instructions">
+            <li><strong>Choose Dispatch.</strong> In the <a target="_blank" rel="noopener" href="https://kinetic-ambulance-flow.vercel.app/">hosted app</a>, select Dispatch, then Overview. You should see “Find the right hospital.” If a different screen opens, select Overview in the sidebar.</li>
+            <li><strong>Pick Union Station.</strong> Select the landmark and click <strong>Find hospitals</strong>. Look for the shortest drive and lowest total time. If no hospitals appear, choose the exact landmark from the list and retry.</li>
+            <li><strong>Start the simulation.</strong> Scroll below the estimates and click <strong>Simulate pickup at this location</strong>. Live operations opens and the simulation clock starts. The policy assigns a destination. Opening external directions takes a separate path.</li>
+            <li><strong>Check arrivals.</strong> Once En route is above zero, press <strong>Pause</strong>. Click <strong>Change role → Hospital → Incoming ambulances</strong> in the same tab. Pick a hospital with a listed ETA. If every row is empty, return to Dispatch and advance the clock.</li>
+            <li><strong>Finish the transfer.</strong> Choose <strong>Change role → Dispatch → Live operations</strong>. Set 15 min / sec, press <strong>Play</strong> and wait for Completed handovers to increase. If a decision is waiting, use <strong>Review next</strong> and confirm an eligible hospital.</li>
+            <li><strong>Save the result.</strong> Pause and click <strong>Export run</strong>. Check your downloads for a JSON file. The hosted beta uses temporary storage, so export before leaving the session.</li>
+          </ol>
+          <a class="textlink" href="workflow.html#dispatch">Follow the dispatch diagram <i data-icon="arrow-right"></i></a>
+        </section>
+        <section id="roles"><h2>Try another role</h2>
+          <p><strong>Driver</strong> opens a practice map. Choose a destination and a route, then press <strong>Start navigation</strong>. The marker moves automatically. Press <strong>Done</strong> on arrival. This exercise runs separately from Dispatch.</p>
+          <p><strong>Hospital</strong> opens Incoming ambulances. If no run is loaded, five fictional vehicles demonstrate the arrival timeline. Choose Toronto General in the table to see two sample arrivals. A loaded run replaces these examples.</p>
+          <p>Use <strong>Change role</strong> at the bottom of the sidebar. On narrow screens, open the navigation menu first. If a previous view reopens, choose the page by name. <a href="docs.html#faq">Troubleshooting and FAQ</a></p>
+        </section>
+        <section id="local"><h2>Optional local installation</h2>
+          <p>Use this path for development or a private test run on your computer. The hosted app is ready to use without these steps.</p>
+          <h3 id="check">1. Check Git, Node and npm</h3>
+          <p>Install <a href="https://git-scm.com/downloads">Git</a> and <a href="https://nodejs.org/en/download">Node.js 24</a> with npm. Open Terminal or Command Prompt in a new working folder. Check each command separately.</p>
           <pre><code>git --version
 node --version
 npm --version</code></pre>
-          <p>You should see three version numbers. This walkthrough used Git 2.43, Node 24.22.3 and npm 11.9.0. If a command is missing, reopen your terminal after installation. On Windows, use Command Prompt if PowerShell blocks npm scripts.</p>
-        </section>
-        <section id="clone" class="step">
-          <h2><span>2</span>Download the simulator</h2>
-          <p>Clone the <a href="https://github.com/dcsil/Hospital_Coordination">application repository</a> and enter its <code>ambulance-flow</code> folder. Run these lines in order. Stay in this folder for the remaining steps.</p>
+          <p>Expect three version numbers. If a command is missing, reopen the terminal after installing the tool. On Windows, use Command Prompt if PowerShell blocks npm scripts.</p>
+          <h3 id="clone">2. Clone the simulator</h3>
           <pre><code>git clone https://github.com/dcsil/Hospital_Coordination.git
 cd Hospital_Coordination/ambulance-flow</code></pre>
-          <p>Your terminal should now be in <code>Hospital_Coordination/ambulance-flow</code>. If the folder already exists, use a fresh parent directory or enter your existing checkout. Check that it contains <code>package.json</code>.</p>
-        </section>
-        <section id="packages" class="step">
-          <h2><span>3</span>Install dependencies</h2>
-          <p>The beta lockfile includes React packages with conflicting peer requirements. Use the compatibility flag for this install. It applies only to this command.</p>
-          <pre><code>npm ci --legacy-peer-deps --include=dev --include=optional</code></pre>
-          <p>Wait for <code>added … packages</code>. Deprecation warnings can appear. If you get <code>ERESOLVE</code>, make sure the full command ran with <code>--legacy-peer-deps</code>. If you see <code>ENOSPC</code>, free space on both the installation and temp drives.</p>
-        </section>
-        <section id="config" class="step">
-          <h2><span>4</span>Configure local storage</h2>
-          <p>Run this single command to write <code>wrangler.local.json</code> in your current folder. It configures the same local database ID that the app uses. No Cloudflare account, Google Maps key or training data is required.</p>
-          <pre><code>node -e "require('fs').writeFileSync('wrangler.local.json',JSON.stringify({name:'waypoint-local',compatibility_date:'2026-05-15',d1_databases:[{binding:'DB',database_name:'site-creator-d1',database_id:'00000000-0000-4000-8000-000000000000'}]}))"</code></pre>
-          <p>A successful command returns to the prompt without output. Check for the new file with <code>dir</code> on Windows or <code>ls</code> on macOS and Linux. If it’s missing, use the copy button to preserve both kinds of quotes.</p>
-        </section>
-        <section id="database" class="step">
-          <h2><span>5</span>Create the database tables</h2>
-          <p>Run this once per fresh install, before starting the server. Keep <code>--local</code> in the command.</p>
-          <pre><code>npx wrangler d1 execute DB --local --config wrangler.local.json --file drizzle/0000_aspiring_jasper_sitwell.sql</code></pre>
-          <p>Wrangler should show <code>4 commands executed successfully</code>. If the tables already exist from a previous install, proceed to the next step and check the scenarios endpoint. For file errors, check your current folder and repeat step 4.</p>
-        </section>
-        <section id="launch" class="step">
-          <h2><span>6</span>Start the server</h2>
-          <p>Keep this terminal open while testing.</p>
+          <p>Look for <code>package.json</code> in your current directory. If the folder already exists, enter a current checkout or clone into a fresh parent folder. Run all remaining commands inside <code>ambulance-flow</code>.</p>
+          <h3 id="packages">3. Install the dependencies</h3>
+          <pre><code>npm ci --include=dev --include=optional</code></pre>
+          <p>Wait for npm to report that it added packages. The repository’s <code>.npmrc</code> handles the React peer dependency. If you see <code>ERESOLVE</code>, make sure you’re using the current checkout and running the command from the correct folder.</p>
+          <h3 id="launch">4. Start in memory mode</h3>
+          <p>Leave <code>DATABASE_URL</code> unset for a temporary local run. No database migration is needed. For persistence, see <a href="docs.html#deployment">deployment and storage</a>.</p>
           <pre><code>npm run dev</code></pre>
-          <p>Open <a href="http://127.0.0.1:5173/">http://127.0.0.1:5173/</a> in your browser. If the terminal lists a different port, use that port instead. Look for <strong>Find the right hospital.</strong> in the Kinetic Ambulance Flow workspace. That’s the name you’ll see inside Waypoint.</p>
+          <p>Leave the terminal running. Open <a href="http://127.0.0.1:5173/">http://127.0.0.1:5173/</a> and look for the three roles. If port 5173 is busy, stop your previous development server with <kbd>Ctrl</kbd> + <kbd>C</kbd> and retry.</p>
         </section>
-        <section class="step" id="verify"><h2><span>7</span>Check your installation</h2>
-          <p>Open <a href="http://127.0.0.1:5173/api/health">/api/health</a>. Look for <code>"ok":true</code> and <code>"mode":"simulation"</code>. Then visit <a href="http://127.0.0.1:5173/api/scenarios">/api/scenarios</a>. A fresh database returns <code>[]</code>. If this second check fails, stop the server with <kbd>Ctrl</kbd> + <kbd>C</kbd>, check steps 4 and 5 and restart.</p>
-        </section>
-        <section class="step" id="pickup"><h2><span>8</span>Complete a first pickup</h2>
-          <p>In <strong>Overview</strong>, click <strong>Union Station</strong> and then <strong>Find hospitals</strong>. Scroll past the rankings and click <strong>Simulate pickup at this location</strong>. Live operations opens. Let the clock advance at 15 min / sec until <strong>Completed handovers</strong> increases. If a decision is waiting, use <strong>Review next</strong> and confirm an eligible destination.</p>
-          <p>End the local server with <kbd>Ctrl</kbd> + <kbd>C</kbd>. Next time, repeat step 6 from the same folder. Your local data stays in <code>.wrangler/state</code>.</p>
-          <a class="textlink" href="workflow.html">Explore the full workflow <i data-icon="arrow-right"></i></a>
+        <section id="verify"><h2>5. Verify the local server</h2>
+          <p>Open <a href="http://127.0.0.1:5173/api/health">/api/health</a>. Expect <code>"ok":true</code>, <code>"mode":"simulation"</code> and <code>"storage":"memory"</code>. If the URL fails, check the address printed by the terminal and restart the server.</p>
+          <p>Complete the <a href="#first">pickup steps above</a> in your local tab. Export your run before pressing <kbd>Ctrl</kbd> + <kbd>C</kbd>. Restarting the server clears in-memory results.</p>
         </section>
       </article>
     </div>

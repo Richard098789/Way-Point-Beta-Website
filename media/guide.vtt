@@ -1,172 +1,160 @@
 WEBVTT
 
-00:00:00.200 --> 00:00:04.138
-Let's install Waypoint and complete a simulated pickup.
+00:00:00.200 --> 00:00:03.538
+Open the Waypoint website and click Launch app.
 
-00:00:04.138 --> 00:00:08.721
-Install Git and Node version 24, which includes npm.
+00:00:03.538 --> 00:00:06.805
+Kinetic Ambulance Flow opens in your browser.
 
-00:00:08.721 --> 00:00:11.299
-Open a terminal in an empty folder.
+00:00:06.805 --> 00:00:09.504
+No installation or account is needed.
 
-00:00:11.299 --> 00:00:13.375
-Check each version as shown.
+00:00:09.504 --> 00:00:11.350
+Use fictional cases only.
 
-00:00:13.900 --> 00:00:18.194
-Clone the public Hospital Coordination repository from GitHub.
+00:00:11.900 --> 00:00:14.564
+Choose Driver to try the practice map.
 
-00:00:18.194 --> 00:00:20.964
-You can pause here to copy the address.
+00:00:14.564 --> 00:00:18.700
+If another screen opens, select Directions in the sidebar.
 
-00:00:20.964 --> 00:00:23.250
-Wait for the download to finish.
+00:00:19.200 --> 00:00:21.491
+Choose Sunnybrook from Destination.
 
-00:00:23.800 --> 00:00:28.116
-Move into the ambulance-flow directory inside the new folder.
+00:00:21.491 --> 00:00:23.586
+The starting point stays fixed.
 
-00:00:28.116 --> 00:00:30.875
-Run every remaining command from here.
+00:00:23.586 --> 00:00:27.775
+Compare the fastest route and the alternative, then select one.
 
-00:00:31.400 --> 00:00:35.216
-Install the locked packages with npm clean install.
+00:00:28.300 --> 00:00:29.940
+Select Start navigation.
 
-00:00:35.216 --> 00:00:41.479
-Use the legacy peer dependencies flag shown here to handle the React version conflict.
+00:00:29.940 --> 00:00:32.810
+The marker follows an illustrative route.
 
-00:00:41.479 --> 00:00:44.575
-Include development and optional packages.
+00:00:32.810 --> 00:00:37.525
+This is a separate exercise from the pickup and handover simulation.
 
-00:00:45.100 --> 00:00:48.818
-Next, create a file called wrangler.local.json.
+00:00:38.100 --> 00:00:42.002
+Use the zoom buttons and Recenter to follow the next turn.
 
-00:00:48.818 --> 00:00:52.131
-This command writes the local database settings.
+00:00:42.002 --> 00:00:44.289
+End returns to the preview early.
 
-00:00:52.131 --> 00:00:53.888
-You can pause to copy it.
+00:00:44.289 --> 00:00:46.375
+Let the trip finish this time.
 
-00:00:53.888 --> 00:00:56.525
-You don't need an account or any keys.
+00:00:48.900 --> 00:00:51.825
+The arrival screen confirms the destination.
 
-00:00:57.100 --> 00:01:01.545
-On a fresh install, run the local migration once with Wrangler.
+00:00:51.825 --> 00:00:57.475
+Choose Done to return to the preview, then Change role at the bottom of the sidebar.
 
-00:01:01.545 --> 00:01:03.733
-Use the exact file name shown.
+00:01:01.600 --> 00:01:02.702
+Choose Hospital.
 
-00:01:03.733 --> 00:01:06.203
-Look for four successful commands.
+00:01:02.702 --> 00:01:07.384
+Before you start a run, the five incoming vehicles are sample data.
 
-00:01:06.203 --> 00:01:09.025
-This creates the tables for saved runs.
+00:01:07.384 --> 00:01:09.450
+These are fictional arrivals.
 
-00:01:09.600 --> 00:01:12.902
-Start the development server with npm run dev.
+00:01:10.000 --> 00:01:13.421
+In the By hospital table, select Toronto General.
 
-00:01:12.902 --> 00:01:14.553
-Leave this window open.
+00:01:13.421 --> 00:01:17.471
+The timeline groups arrivals into fifteen minute windows.
 
-00:01:14.553 --> 00:01:19.575
-Open the local address in your browser, on port 5173.
+00:01:17.471 --> 00:01:19.775
+The table below lists each unit.
 
-00:01:20.100 --> 00:01:24.034
-Look for Find the right hospital in the Kinetic workspace.
+00:01:20.300 --> 00:01:22.959
+Choose Change role and then Dispatch.
 
-00:01:24.034 --> 00:01:25.730
-Use only simulated data.
+00:01:22.959 --> 00:01:27.775
+Select Overview to start a real simulation with synthetic pickups.
 
-00:01:25.730 --> 00:01:29.325
-The next steps take us from pickup through handover.
+00:01:28.300 --> 00:01:32.914
+Select Union Station as the pickup point, then click Find hospitals.
 
-00:01:29.900 --> 00:01:34.200
-In Overview, select Union Station under Current location.
+00:01:32.914 --> 00:01:36.375
+Use a listed landmark if you get a location error.
 
-00:01:34.200 --> 00:01:38.575
-Using a listed Toronto landmark avoids coordinate errors.
+00:01:36.900 --> 00:01:40.644
+Compare the drive and the time from arrival to handover.
 
-00:01:39.100 --> 00:01:40.562
-Click Find hospitals.
+00:01:40.644 --> 00:01:45.925
+Expand the breakdown to see why a longer drive can still mean a shorter total.
 
-00:01:40.562 --> 00:01:45.924
-Compare the estimated drive with offload, the time from arrival to handover.
+00:01:46.500 --> 00:01:50.407
+Scroll to Simulate pickup at this location and click it.
 
-00:01:45.924 --> 00:01:50.450
-The lowest combined time appears first when travel is available.
+00:01:50.407 --> 00:01:54.245
+The routing policy chooses a hospital for this pickup.
 
-00:01:51.000 --> 00:01:53.903
-Scroll to Simulate pickup at this location.
-
-00:01:53.903 --> 00:01:57.210
-This sends the pickup point into the simulation.
-
-00:01:57.210 --> 00:02:00.450
-The routing policy will choose the destination.
-
-00:02:01.000 --> 00:02:02.048
-Click to start.
-
-00:02:02.048 --> 00:02:03.655
+00:01:54.245 --> 00:01:55.850
 Live operations opens.
 
-00:02:03.655 --> 00:02:08.825
-Let the clock run for a few seconds so that the pickup enters the system.
+00:01:56.400 --> 00:01:59.841
+Let the clock run until you see ambulances on the way.
 
-00:02:09.400 --> 00:02:11.961
-Pause while an ambulance is en route.
+00:01:59.841 --> 00:02:04.175
+Pause to hold this moment while you look at the receiving hospital.
 
-00:02:11.961 --> 00:02:15.975
-You can now explore the same moment across several views.
+00:02:04.700 --> 00:02:08.457
+Click Change role and choose Hospital in the same tab.
 
-00:02:16.500 --> 00:02:18.330
-Open Incoming ambulances.
+00:02:08.457 --> 00:02:12.700
+Incoming ambulances now shows confirmed trips from your run.
 
-00:02:18.330 --> 00:02:24.700
-Find a row with an arrival time, then click the hospital name to see its inbound list.
+00:02:13.200 --> 00:02:17.696
+Choose a hospital with an arrival time to see its incoming patients.
 
-00:02:25.200 --> 00:02:29.418
-This page shows the expected arrivals for just one hospital.
+00:02:17.696 --> 00:02:22.125
+If the list is empty, advance the run in Dispatch and check again.
 
-00:02:29.418 --> 00:02:32.300
-The timing follows the simulation clock.
+00:02:22.700 --> 00:02:24.359
+Switch back to Dispatch.
 
-00:02:32.800 --> 00:02:34.522
-Return to Live operations.
+00:02:24.359 --> 00:02:30.375
+Select Live operations in the sidebar and set the speed to fifteen minutes per second.
 
-00:02:34.522 --> 00:02:36.707
-Pick fifteen minutes per second.
+00:02:30.900 --> 00:02:33.639
+Click Play and watch Completed handovers.
 
-00:02:36.707 --> 00:02:40.150
-Press Play to advance through arrival and handover.
+00:02:33.639 --> 00:02:38.850
+A positive count means a patient has finished the transfer to hospital staff.
 
-00:02:40.700 --> 00:02:43.413
-Watch the completed handovers counter.
+00:02:39.400 --> 00:02:40.282
+Pause again.
 
-00:02:43.413 --> 00:02:47.768
-Once it goes above zero, a simulated transport has finished.
+00:02:40.282 --> 00:02:44.765
+Select Export run to download the simulation as a JSON file.
 
-00:02:47.768 --> 00:02:49.125
-Press Pause again.
+00:02:44.765 --> 00:02:50.425
+The hosted beta uses temporary storage, so save your results before leaving.
 
-00:02:49.700 --> 00:02:52.934
-Open Evaluation to test the saved settings.
+00:02:51.000 --> 00:02:57.673
+For an optional local installation, install Git and Node version 24, including npm.
 
-00:02:52.934 --> 00:02:56.318
-Both policies get identical simulated calls.
+00:02:57.673 --> 00:03:00.725
+In a terminal, check these three versions.
 
-00:02:56.318 --> 00:02:59.025
-Pickups added by hand are excluded.
+00:03:01.300 --> 00:03:05.405
+Clone the public repository with the command shown here.
 
-00:02:59.600 --> 00:03:01.052
-Click Run comparison.
+00:03:05.405 --> 00:03:12.075
+Enter the ambulance-flow directory, then run npm ci to install the locked dependencies.
 
-00:03:01.052 --> 00:03:04.855
-Compare travel plus offload and the unfinished counts.
+00:03:12.600 --> 00:03:13.854
+Run npm run dev.
 
-00:03:04.855 --> 00:03:08.450
-You can download the results as a CSV file.
+00:03:13.854 --> 00:03:18.104
+Leave this terminal open, and visit the local address shown.
 
-00:03:09.000 --> 00:03:11.915
-Select Download CSV to save your results.
+00:03:18.104 --> 00:03:20.752
+You should see the same role choices.
 
-00:03:11.915 --> 00:03:17.000
-When you're finished, press Ctrl+C in your terminal to stop the server.
+00:03:20.752 --> 00:03:24.375
+Press Ctrl+C in the terminal to stop the server.
