@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:02.504
+Which hospital is fastest to reach?
+
+00:00:02.504 --> 00:00:05.531
+And where could a crew finish handover first?
+
+00:00:05.531 --> 00:00:09.875
+Waypoint lets you explore both questions in a Toronto simulation.
+
+00:00:10.400 --> 00:00:11.997
+Start at Union Station.
+
+00:00:11.997 --> 00:00:18.175
+In the Kinetic workspace, one search compares five hospitals from the same pickup point.
+
+00:00:18.700 --> 00:00:20.614
+Look at the two results here.
+
+00:00:20.614 --> 00:00:23.651
+A short drive can be followed by a long wait.
+
+00:00:23.651 --> 00:00:27.150
+Adding offload time can change the order completely.
+
+00:00:27.700 --> 00:00:31.049
+Open the breakdown to see what shaped that estimate.
+
+00:00:31.049 --> 00:00:34.333
+Published emergency department waits give context.
+
+00:00:34.333 --> 00:00:37.875
+They measure a different wait than ambulance handover.
+
+00:00:38.400 --> 00:00:42.525
+Now let's put that pickup into a simulated morning shift.
+
+00:00:43.100 --> 00:00:47.193
+Live operations follows patients from pickup to handover.
+
+00:00:47.193 --> 00:00:52.075
+As the clock moves forward, watch ambulances travel across the map.
+
+00:00:52.600 --> 00:00:54.481
+Switch to the hospital view.
+
+00:00:54.481 --> 00:01:00.325
+Each receiving team can see confirmed arrivals and how soon the next ambulance is due.
+
+00:01:00.900 --> 00:01:05.647
+At the hospital, a limited number of handover slots can lead to a queue.
+
+00:01:05.647 --> 00:01:09.075
+Change a site's capacity to test what happens next.
+
+00:01:09.600 --> 00:01:12.753
+Would the nearest hospital have worked better?
+
+00:01:12.753 --> 00:01:17.825
+Evaluation tests both routing policies against the same simulated demand.
+
+00:01:18.400 --> 00:01:24.501
+Compare the time spent on the road with the time spent waiting, and check how many trips finished.
+
+00:01:24.501 --> 00:01:28.050
+These results are for research, never for real dispatch.

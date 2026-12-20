@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Compare travel and hospital offload time in a Toronto ambulance simulation. Watch the beta in action and run your own scenario locally.">
+  <title>Ambulance routing simulator · Waypoint</title>
+  <link rel="icon" href="assets/waypoint.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/icons.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="header"></header>
+  <main id="main">
+    <section class="hero wrap">
+      <div class="intro">
+        <div class="badge"><span></span>Public beta</div>
+        <h1>Ambulance routing,<br><em>simulated.</em></h1>
+        <p>Compare travel times and hospital offload delays across Toronto. Follow a simulated ambulance from pickup to patient handover.</p>
+        <div class="actions">
+          <a class="button primary" href="setup.html">Get started <i data-icon="arrow-right"></i></a>
+          <a class="button" href="#demo" data-watch><i data-icon="circle-play"></i> Watch demo</a>
+        </div>
+      </div>
+      <img class="city" src="assets/toronto.webp" width="1536" height="1024" fetchpriority="high" alt="Illustration of an ambulance route between a Toronto pickup point and a hospital">
+    </section>
+    <section class="shortcuts" aria-label="Explore Waypoint">
+      <div class="wrap cards">
+        <a href="setup.html"><span class="tile"><i data-icon="terminal"></i></span><i data-icon="arrow-up-right"></i>
+          <h2>Setup guide</h2><p>Install Waypoint and launch your first simulation.</p></a>
+        <a href="workflow.html"><span class="tile"><i data-icon="route"></i></span><i data-icon="arrow-up-right"></i>
+          <h2>Workflow</h2><p>Follow a pickup through routing, arrival and handover.</p></a>
+        <a href="architecture.html"><span class="tile"><i data-icon="blocks"></i></span><i data-icon="arrow-up-right"></i>
+          <h2>Architecture</h2><p>See how the simulator processes and stores data.</p></a>
+        <a href="docs.html"><span class="tile"><i data-icon="book-open"></i></span><i data-icon="arrow-up-right"></i>
+          <h2>Documentation</h2><p>Explore features, API examples and common fixes.</p></a>
+      </div>
+    </section>
+    <section class="wrap showcase" id="demo">
+      <div>
+        <span class="eyebrow">Product tour</span>
+        <h2>See Waypoint in action</h2>
+        <p>The shortest drive can lead to a longer handover. Waypoint lets you compare Toronto hospitals by adding estimated travel time to the time a crew spends at the hospital. Try a pickup, watch the simulated queues change and test two routing strategies on the same calls.</p>
+        <a class="textlink" href="setup.html#tutorial">Watch the full tutorial <i data-icon="arrow-right"></i></a>
+      </div>
+      <figure class="movie">
+  <video controls playsinline preload="none" poster="media/tour.jpg" aria-label="Waypoint product tour">
+    <source src="media/tour.mp4" type="video/mp4">
+    <track kind="captions" src="media/tour.vtt" label="English" srclang="en">
+    <a href="media/tour.mp4">Download Waypoint product tour</a>
+  </video>
+  <button type="button" class="cover" aria-label="Play Waypoint product tour" data-play><span><i data-icon="play"></i></span><small>1:28</small></button>
+</figure>
+    </section>
+    <div class="wrap"><div class="callout"><div><h2>Testing the beta?</h2><p>Report a problem or suggest a change to Team Kinetic.</p></div><a class="button" href="contribute.html">Contribute <i data-icon="arrow-right"></i></a></div></div>
+  </main>
+  <footer id="footer"></footer>
+</body>
+</html>
