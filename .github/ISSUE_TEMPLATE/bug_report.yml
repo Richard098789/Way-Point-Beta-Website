@@ -9,14 +9,14 @@ body:
     id: environment
     attributes:
       label: Environment
-      description: Include the page or app view, OS, browser and Node version if applicable.
+      description: Include the role, screen, OS and browser. Specify hosted Vercel, local app or documentation site.
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
       label: Steps to reproduce
-      description: Number the actions. Include the scenario, seed, routing policy and pickup location when relevant.
+      description: Number the actions. Include any role switches, route choice, pickup landmark and whether arrivals were samples or part of your run.
     validations:
       required: true
   - type: textarea

@@ -9,7 +9,7 @@ body:
     id: problem
     attributes:
       label: User need
-      description: Who is affected and what task are they trying to complete?
+      description: Which role or website visitor is affected, and what task are they trying to complete?
     validations:
       required: true
   - type: textarea
