@@ -390,6 +390,10 @@ em {
 .showcase h2 {
   margin: 13px 0 20px;
 }
+.showcase p {
+  font-size: clamp(1.125rem, 1rem + 0.35vw, 1.3125rem);
+  line-height: 1.6;
+}
 .textlink {
   gap: 8px;
   margin-top: 20px;
