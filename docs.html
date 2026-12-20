@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Waypoint features, scenario settings, exports, troubleshooting, local deployment and simulation API reference.">
+  <title>User documentation · Waypoint</title>
+  <link rel="icon" href="assets/waypoint.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/icons.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="header"></header>
+  <main id="main">
+    <div class="wrap inside">
+      <aside><nav class="toc" aria-label="On this page"><span>On this page</span>
+        <a href="#start">Getting started</a>
+        <a href="#features">Features</a>
+        <a href="#model">Reading estimates</a>
+        <a href="#evaluation">Compare and export</a>
+        <a href="#faq">Troubleshooting & FAQ</a>
+        <a href="#api">API reference</a>
+        <a href="#deployment">Local deployment</a>
+      </nav></aside>
+      <article>
+        <div class="eyebrow">Documentation</div>
+        <h1>User guide</h1>
+        <p class="lead">Learn how cases move through the simulator, what the estimates mean and how to reproduce a routing comparison.</p>
+        <section id="start">
+          <h2>Getting started</h2>
+          <p>Follow the <a href="setup.html">installation walkthrough</a> to start the local server. The app opens in <strong>Overview</strong> under the name Kinetic Ambulance Flow. No sign-in is needed. On a small screen, open the navigation menu to switch views.</p>
+          <p>Choose <strong>Union Station → Find hospitals → Simulate pickup at this location</strong>. Watch the clock advance in Live operations. A completed handover means a simulated crew has finished transferring a patient to hospital staff. The <a href="workflow.html">workflow diagrams</a> show the automatic and manual paths.</p>
+        </section>
+        <section id="features"><h2>Features</h2>
+          <h3>Overview</h3>
+          <p>Pick a Toronto landmark or enter coordinates, then search. Compare the shortest drive with the lowest combined time. Select a destination to inspect it, and expand <strong>Why … min?</strong> to see the estimate. A Google Maps link opens external directions. It does not supply the travel times used here.</p>
+          <h3>Scenario builder</h3>
+          <p>Name the experiment and choose starting conditions. A seed is a number that lets you repeat a sequence of simulated cases. For your first run, keep the morning shift defaults and click <strong>Start simulation</strong>. To try another scenario, change one setting at a time.</p>
+          <div class="table" tabindex="0" role="region" aria-label="Scenario settings"><table><thead><tr><th>Setting</th><th>Default</th><th>What changes</th></tr></thead><tbody>
+            <tr><td>Duration and seed</td><td>4 hours, 42</td><td>Length and repeatability of a shift.</td></tr>
+            <tr><td>Transport limit and arrival rate</td><td>20, 28 per hour</td><td>How many cases can travel at once and how often pickups are attempted.</td></tr>
+            <tr><td>Hospital network</td><td>5 sites</td><td>Additional sites beyond the five Toronto locations are virtual.</td></tr>
+            <tr><td>Capacity and service time</td><td>2 slots, 18 min</td><td>Concurrent handovers and average time in each slot.</td></tr>
+            <tr><td>Reporting delay</td><td>0 min</td><td>How old the queue information is when making decisions.</td></tr>
+          </tbody></table></div>
+          <h3>Live operations</h3>
+          <p>Choose 1, 5 or 15 simulated minutes per second. <strong>Pause</strong> freezes the clock. <strong>Advance five minutes</strong> moves one step while paused. <strong>Add pickup</strong> schedules a case for the next minute. Only vehicles carrying a patient appear. Stop ends the run permanently.</p>
+          <p>For manual routing, enable <strong>Require dispatcher approval</strong> in Scenario builder. When a case appears, pause and click <strong>Review next</strong>. Compare time estimates and click <strong>Confirm</strong> on an eligible hospital. Resume to see the trip.</p>
+          <h3>Hospital network and incoming ambulances</h3>
+          <p>Inspect each simulated queue and occupied handover slots. Set capacity to zero to close a site to new handovers while active ones finish. Restore a positive value to reopen it. Reporting delay can postpone the effect on routing.</p>
+          <p>Open <strong>Incoming ambulances</strong> for confirmed trips, ordered by arrival time. Choose a hospital to see its list and the arrival timeline in 15-minute intervals. Estimates follow the simulation clock.</p>
+        </section>
+        <section id="model"><h2>Reading estimates</h2>
+          <p><strong>Offload</strong> measures the time from hospital arrival until handover finishes. A posted emergency department (ED) wait measures a different process. Waypoint displays it for context and gives it zero weight in routing.</p>
+          <p>Before a run, the bundled experimental model uses time patterns learned from a public Sacramento County sample and Toronto hospital statistics. It falls back to historical averages when needed. Its accuracy for Toronto is unverified.</p>
+          <p>During a run, the simulator takes the larger of the historical baseline and the configured service time, then adds the projected extra queue delay at arrival. The forecast uses reported capacity, handover releases and confirmed inbound cases. Actual simulated service varies by case.</p>
+          <p>Travel is a straight-line distance estimate adjusted for indirect routes, with a three-minute minimum. It excludes live traffic, response time before pickup and time at the scene.</p>
+        </section>
+        <section id="evaluation"><h2>Compare and export</h2>
+          <p>In <strong>Evaluation</strong>, select the current configuration or a saved scenario, choose 3, 5 or 10 seeds, then click <strong>Run comparison</strong>. For each seed, the nearest eligible and coordinated policies see matching demand and one shared ED snapshot. The comparison excludes pickups and capacity changes added during an interactive run.</p>
+          <p>Compare mean travel plus offload, then check <strong>P90</strong>, the delay at or below which 90% of completed cases fall. Always check unfinished counts. Averages exclude those cases and can make a short shift look faster.</p>
+          <p><strong>Download CSV</strong> saves the policy results. <strong>Export run</strong> saves a JSON record of the active simulation, including events, configuration and metrics. Keep the scenario and seed with any bug report.</p>
+        </section>
+        <section id="faq"><h2>Troubleshooting and FAQ</h2>
+          <details><summary>The site opens, but where is the simulator?</summary><p>This site contains the guide and videos. Run the application on your computer using the <a href="setup.html">setup guide</a>. Open the address printed by the development server. It normally ends in port 5173.</p></details>
+          <details><summary>Why are the install or startup commands failing?</summary><p>Verify Node 24 and run the <a href="setup.html#packages">compatibility install</a> in the folder that contains package.json. Keep the optional packages. If a port is busy, use the address printed by the terminal. For a database error, stop the server and check the <a href="setup.html#database">local migration</a>. Restart and test both health and scenarios.</p></details>
+          <details><summary>Why can’t I find my pickup?</summary><p>Use one of the five listed landmarks, or enter latitude and longitude separated by a comma. The supported area spans 43.63 to 43.74 latitude and −79.49 to −79.29 longitude. Try <code>43.6453, -79.3806</code>.</p></details>
+          <details><summary>Why is an ambulance missing from Incoming?</summary><p>Only confirmed trips still on the way appear. Look in Live operations for a pending approval, a waiting patient or a completed handover. If the clock is paused after Add pickup, advance it once. Very short trips can finish between checks.</p></details>
+          <details><summary>What if a wait time or route is missing?</summary><p>The optional emergency department feed can be unavailable. Cached readings may remain available, and simulated offload still works independently. When travel is missing, Overview orders hospitals by offload alone and assumes immediate arrival for queue projections.</p></details>
+          <details><summary>Why does a saved run fail to load or change?</summary><p>Close duplicate tabs and refresh to get the latest revision. Retry once. Start a new scenario if the run has ended or was created with an older model. Use the same local folder and browser to restore a previous workspace.</p></details>
+          <details><summary>Can I use these results for real dispatch?</summary><p>No. The vehicles, capacity, care capabilities and queues are synthetic. Travel is a distance estimate. The beta has no connection to emergency dispatch or live ambulance feeds. Use only fictional cases.</p></details>
+          <a href="contribute.html" class="textlink">Report a different problem <i data-icon="arrow-right"></i></a>
+        </section>
+        <section id="api"><h2>API reference</h2>
+          <p>Use the local base URL <code>http://127.0.0.1:5173/api/</code>. Read requests return JSON. Send JSON bodies with <code>Content-Type: application/json</code>. The server rejects cross-origin browser writes. The middle dot (·) separates alternative endpoints.</p>
+          <pre><code>curl http://127.0.0.1:5173/api/health</code></pre>
+          <pre><code>{"ok":true,"mode":"simulation","travelSource":"Estimated simulation travel"}</code></pre>
+          <div class="table" tabindex="0" role="region" aria-label="API endpoints"><table><thead><tr><th>Method</th><th>Path after /api/</th><th>Purpose</th></tr></thead><tbody><tr><td>GET</td><td><code>health</code></td><td>Simulation mode and travel source.</td></tr>
+<tr><td>GET</td><td><code>hospitals · ed-data</code></td><td>Hospital estimates or a timestamped ED snapshot.</td></tr>
+<tr><td>GET</td><td><code>travel?lat=43.6453&lng=-79.3806</code></td><td>Estimated minutes by hospital ID.</td></tr>
+<tr><td>GET / POST</td><td><code>scenarios</code></td><td>List configurations or save the JSON below. GET scenarios/{id} reads one.</td></tr>
+<tr><td>GET / POST</td><td><code>runs</code></td><td>List runs or create one with {"scenarioId":"…"}.</td></tr>
+<tr><td>GET</td><td><code>runs/{id}/state</code></td><td>Run, clock, revision and hospital state.</td></tr>
+<tr><td>GET</td><td><code>runs/{id}/choices?ambulanceId=…</code></td><td>Eligible destinations for a vehicle.</td></tr>
+<tr><td>GET</td><td><code>runs/{id}/predictions</code></td><td>Hospital forecasts at 15, 30 and 60 minutes.</td></tr>
+<tr><td>GET</td><td><code>runs/{id}/metrics · events · export</code></td><td>Append one suffix to runs/{id}/ for summary, timeline or full download.</td></tr>
+<tr><td>POST</td><td><code>runs/{id}/control</code></td><td>Send revision and action. Options include pause, resume, step, advance, emergency, capacity, manual, policy and stop.</td></tr>
+<tr><td>POST</td><td><code>runs/{id}/decisions</code></td><td>Send revision, ambulanceId and hospitalId to confirm.</td></tr>
+<tr><td>POST</td><td><code>runs/compare</code></td><td>Send config plus an array called seeds with 3–10 distinct integers.</td></tr>
+<tr><td>GET</td><td><code>evaluations</code></td><td>Twenty most recent comparisons for the current model.</td></tr></tbody></table></div>
+          <h3>Create and control a run</h3><p>POST this body to <code>scenarios</code>. Use the returned <code>id</code> as <code>scenarioId</code> in a POST to <code>runs</code>.</p>
+          <pre><code>{
+  "name": "Toronto test",
+  "preset": "normal",
+  "fleet": 20,
+  "hospitals": 5,
+  "duration": 240,
+  "seed": 42,
+  "callsPerHour": 28,
+  "slots": 2,
+  "serviceMinutes": 18,
+  "informationDelay": 0,
+  "policy": "coordinated",
+  "manual": false
+}</code></pre>
+          <p>Read the new run’s <code>id</code> and <code>revision</code>. For a run at revision 0, POST the following body to <code>runs/{id}/control</code>. Use the returned revision on the next write.</p>
+          <pre><code>{"revision":0,"action":"step","minutes":5}</code></pre>
+          <p><strong>400</strong> means invalid input. Check the JSON and bounds. <strong>403</strong> indicates a cross-origin write. <strong>404</strong> means the path or ID was not found. For <strong>409</strong>, reload the state or start a new run if the previous one ended. For <strong>500/503</strong>, check the local database binding and migration.</p>
+        </section>
+        <section id="deployment"><h2>Local deployment</h2>
+          <p>The supported beta setup runs the browser interface, Worker and D1 emulator on one computer. Keep the server on localhost. The static website hosts the guides and videos. The application needs the Worker and database to run.</p>
+          <p>To verify a development checkout, run these commands in <code>ambulance-flow</code> after the <a href="setup.html">local setup</a>. Use a separate terminal for the build after stopping the development server. The final command launches a Wrangler preview. Open the address it prints and keep the terminal running.</p>
+          <pre><code>npm test
+npm run typecheck
+npm run build
+npm start</code></pre>
+          <a href="architecture.html" class="textlink">View the architecture <i data-icon="arrow-right"></i></a>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+</body>
+</html>
