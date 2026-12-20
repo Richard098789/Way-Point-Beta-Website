@@ -16,7 +16,7 @@ const github =
   '<a class="button github" href="https://github.com/dcsil/Hospital_Coordination"><i data-icon="github"></i>GitHub<i data-icon="arrow-up-right"></i></a>';
 const launch = '<a class="button github primary" href="https://kinetic-ambulance-flow.vercel.app/" target="_blank" rel="noopener">Launch app <i data-icon="arrow-up-right"></i></a>';
 const header = document.querySelector("#header");
-header.innerHTML = `<div class="wrap bar">${logo}<nav id="navigation" aria-label="Main">${links}<a class="promo-nav" href="promo.html">Promotional video</a></nav><a class="button promo-button" href="promo.html"${active === "promo" ? ' aria-current="page"' : ""}><i data-icon="circle-play"></i>Promotional video</a>${["index", "setup"].includes(active) ? github : launch}
+header.innerHTML = `<div class="wrap bar">${logo}<nav id="navigation" aria-label="Main">${links}</nav>${["index", "setup"].includes(active) ? github : launch}
   <button id="toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation"><i data-icon="menu"></i><i data-icon="x"></i></button></div>`;
 document.querySelector("#footer").innerHTML = `<div class="wrap">
   <div class="footer-top">${logo}<nav aria-label="Footer">${links}</nav></div>

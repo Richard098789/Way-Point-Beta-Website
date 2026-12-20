@@ -1010,12 +1010,6 @@ figcaption {
   :root {
     --head: 66px;
   }
-  .promo-button {
-    display: none;
-  }
-  .bar nav .promo-nav {
-    display: block;
-  }
   .bar .github {
     margin-left: auto;
   }
@@ -1410,8 +1404,4 @@ article :is(p, li) a:hover {
   .chapters { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .chapters button { padding: 9px; }
   .stage h3 { font-size: 18px; }
-}
-
-.promo-nav {
-  display: none;
 }
