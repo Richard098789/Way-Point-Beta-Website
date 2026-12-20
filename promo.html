@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Watch the Waypoint promotional video: a 55-second walkthrough of a call, hospital choice, driver directions and hospital arrival in the Kinetic ambulance simulator.">
+  <title>Promotional video · Waypoint</title>
+  <link rel="icon" href="assets/waypoint.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/icons.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="header"></header>
+  <main id="main">
+    <section class="wrap showcase" id="promo">
+      <div>
+        <span class="eyebrow">Promotional video · 0:55</span>
+        <h2>Waypoint, end to end</h2>
+        <p>Follow one simulated emergency from the first call to the receiving hospital: dispatch compares Toronto hospitals by travel time and expected wait, the driver follows turn-by-turn directions, and the hospital sees the ambulance arriving. Captions follow the narration. All data is simulated.</p>
+        <a class="textlink" href="setup.html#tutorial">Watch the setup tutorial <i data-icon="arrow-right"></i></a>
+      </div>
+      <figure class="movie">
+        <video controls playsinline preload="none" poster="media/promo.jpg" aria-label="Waypoint promotional video">
+          <source src="media/promo.mp4" type="video/mp4">
+          <track kind="captions" src="media/promo.vtt" label="English" srclang="en" default>
+          <a href="media/promo.mp4">Download the Waypoint promotional video</a>
+        </video>
+        <button type="button" class="cover" aria-label="Play Waypoint promotional video" data-play><span><i data-icon="play"></i></span><small>0:55</small></button>
+      </figure>
+    </section>
+    <div class="wrap"><div class="callout"><div><h2>Testing the beta?</h2><p>Report a problem or suggest a change to Team Kinetic.</p></div><a class="button" href="contribute.html">Contribute <i data-icon="arrow-right"></i></a></div></div>
+  </main>
+  <footer id="footer"></footer>
+</body>
+</html>

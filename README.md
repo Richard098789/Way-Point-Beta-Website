@@ -14,6 +14,7 @@ From the repository root run `npx serve@14 -l tcp://127.0.0.1:4910` and open htt
 
 ## Maintenance
 
+- `promo.html` hosts the 55-second promotional video (`media/promo.mp4`, captions in `media/promo.vtt`, poster `media/promo.jpg`). The header button links to it.
 - `index.html` links to the Vercel app and retains the original promotional tour of the earlier interface.
 - `setup.html` contains the chaptered role tutorial and optional local setup. Update chapter times with the recording.
 - `workflow.html` and `architecture.html` show the roles, data flows, server memory and optional Neon Postgres.
