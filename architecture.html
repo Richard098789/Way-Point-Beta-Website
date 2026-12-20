@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore the Waypoint beta simulator topology, data flows, storage, dependencies and changes since alpha.">
+  <title>Architecture · Waypoint</title>
+  <link rel="icon" href="assets/waypoint.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/icons.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="header"></header>
+  <main id="main">
+    <div class="wrap inside">
+      <aside><nav class="toc" aria-label="On this page"><span>On this page</span>
+        <a href="#topology">System topology</a>
+        <a href="#data">Data and dependencies</a>
+        <a href="#alpha">Changes since alpha</a>
+        <a href="#reference">Implementation</a>
+      </nav></aside>
+      <article>
+        <div class="eyebrow">System design</div>
+        <h1>Beta architecture</h1>
+        <p class="lead">Waypoint runs on one computer. The browser sends actions to a local server, which advances the simulation and saves each change.</p>
+        <section id="topology"><h2>System topology</h2>
+          <figure class="diagram topology" aria-label="Browser, Worker, simulation modules and D1 data flows">
+            <div class="node"><i data-icon="monitor"></i><div><b>React browser workspace</b><small>Overview · Scenario builder · Live operations · Hospital network · Incoming · Evaluation</small></div></div>
+            <div class="flow-label">↓ HTTP actions and queries &nbsp; ↑ JSON state and exports</div>
+            <div class="boundary">
+              <strong>Local Cloudflare Worker · vinext / Vite</strong>
+              <div class="node"><i data-icon="server"></i><div><b>API routes · /api/*</b><small>Validate inputs with Zod, check revisions and coordinate simulation updates.</small></div></div>
+              <div class="flow-label">↓ Validated actions &nbsp; ↑ Predictions and run state</div>
+              <div class="branches"><div class="node"><i data-icon="route"></i><div><b>Travel and offload</b><small>Estimate distance, service time and queue delay.</small></div></div><div class="node"><i data-icon="activity"></i><div><b>Simulation engine</b><small>Assign trips, advance queues and compare policies.</small></div></div></div>
+            </div>
+            <div class="branches connectors"><div><div class="flow-label">↕ API reads and writes</div><div class="node"><i data-icon="database"></i><div><b>Local D1 database</b><small>Scenarios, runs, events and evaluations.</small></div></div></div>
+              <div><div class="flow-label">↑ Model inputs</div><div class="node"><i data-icon="hard-drive"></i><div><b>Bundled data</b><small>Toronto baselines, hospital sites and trained model.</small></div></div></div></div>
+            <div class="external"><span>External services</span>
+              <div class="node"><i data-icon="cloud"></i><div><b>ER Compass → Worker</b><small>Optional HTTPS feed of posted ED waits for display.</small></div></div>
+              <div class="node"><i data-icon="globe"></i><div><b>Browser → Google Maps</b><small>Optional directions link using the selected coordinates.</small></div></div>
+            </div>
+            <figcaption>Solid outlines show local components. Dashed outlines mark optional external connections. The static documentation site runs separately.</figcaption>
+          </figure>
+        </section>
+        <section id="data"><h2>Data and dependencies</h2>
+          <h3>One run across multiple views</h3>
+          <p>The browser keeps the active run ID in local storage. When you change capacity or confirm a trip, the Worker checks the run revision and saves the updated state and new events in a single D1 batch. Stale writes are rejected so a second tab cannot silently replace a newer decision.</p>
+          <h3>Two kinds of estimate</h3>
+          <p>Before a run starts, the app uses an experimental public-data model anchored to Toronto statistics, or historical averages when needed. During a run, forecasts use simulated queues, incoming trips and handover slots. The <a href="docs.html#model">user guide</a> explains how to interpret both.</p>
+          <p>The server refreshes ER Compass readings every 15 minutes while in use. If the service is unavailable, cached readings or historical context remain. Posted ED waits do not change the offload forecast. The app estimates travel locally and has no live traffic integration.</p>
+        </section>
+        <section id="alpha"><h2>Changes since alpha</h2>
+          <p><strong>The application topology is unchanged from alpha.</strong> The alpha release used the same simulation, incoming hospital views and prediction model. Keeping these together lets testers reproduce a case locally without cloud credentials or a separate model server. The beta website adds an independent entry point for installation, videos and feedback.</p>
+        </section>
+        <section id="reference"><h2>Implementation</h2>
+          <p>This guide covers <a href="https://github.com/dcsil/Hospital_Coordination/tree/3066f0864947711c70931dd7aed5b3586f2eed04/ambulance-flow">application revision 3066f08</a>. See the <a href="docs.html#api">API reference</a> for routes, example requests and error recovery.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+</body>
+</html>

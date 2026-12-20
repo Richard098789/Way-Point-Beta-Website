@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Follow a simulated pickup through automatic or manual routing and patient handover.">
+  <title>Workflow · Waypoint</title>
+  <link rel="icon" href="assets/waypoint.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/icons.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="header"></header>
+  <main id="main">
+    <div class="wrap inside">
+      <aside><nav class="toc" aria-label="On this page"><span>On this page</span>
+        <a href="#journey">Pickup to handover</a>
+        <a href="#routing">Destination decision</a>
+        <a href="#comparison">Policy comparison</a>
+      </nav></aside>
+      <article>
+        <div class="eyebrow">How it works</div>
+        <h1>From pickup to handover</h1>
+        <p class="lead">Follow one fictional case from Union Station. Each step pairs your action with the simulator’s response and shows how to handle a detour.</p>
+        <section id="journey" aria-label="Simulation workflow">
+          <div class="legend"><span>You</span><span>Waypoint</span><span>Decision or recovery</span></div>
+          <ol class="journey">
+          <li>
+            <span class="marker"><i data-icon="map-pin"></i></span>
+            <div class="stage"><h2><small>01</small>Set the pickup</h2>
+              <div class="duo"><div><b>You</b><p>Choose Union Station in Overview and click Find hospitals.</p></div><div><b>Waypoint</b><p>Waypoint checks the location and loads five Toronto hospitals.</p></div></div>
+
+              <p class="decision"><i data-icon="signpost"></i>Invalid location? Select a listed landmark and retry.</p>
+            </div></li>
+          <li>
+            <span class="marker"><i data-icon="route"></i></span>
+            <div class="stage"><h2><small>02</small>Compare options</h2>
+              <div class="duo"><div><b>You</b><p>Compare the drive, estimated offload and total time. Expand a time breakdown.</p></div><div><b>Waypoint</b><p>Waypoint ranks the combined estimates and highlights the best total.</p></div></div>
+
+              <p class="decision"><i data-icon="signpost"></i>Travel unavailable? The ranking switches to offload only.</p>
+            </div></li>
+          <li>
+            <span class="marker"><i data-icon="ambulance"></i></span>
+            <div class="stage"><h2><small>03</small>Start transport</h2>
+              <div class="duo"><div><b>You</b><p>Click Simulate pickup at this location. To use manual approval, configure a run first in Scenario builder.</p></div><div><b>Waypoint</b><p>The app creates or resumes a run and schedules the pickup for the next simulated minute.</p></div></div>
+
+              <p class="decision"><i data-icon="signpost"></i>No new case yet? Check the clock and available transport capacity.</p>
+            </div></li>
+          <li id="routing">
+            <span class="marker"><i data-icon="git-branch"></i></span>
+            <div class="stage"><h2><small>04</small>Assign a hospital</h2>
+              <div class="duo"><div><b>You</b><p>Choose a routing mode. In manual mode, review and confirm a destination.</p></div><div><b>Waypoint</b><p>The simulation checks capability and reported capacity before committing a vehicle.</p></div></div>
+              <div class="fork"><strong>Dispatcher approval?</strong><div><span><b>Off</b>Policy assigns an eligible site</span><span><b>On</b>Review next → Confirm</span></div><strong>Destination confirmed</strong></div>
+              <p class="decision"><i data-icon="signpost"></i>No eligible site? Check hospital slots and wait for the latest capacity report.</p>
+            </div></li>
+          <li>
+            <span class="marker"><i data-icon="hospital"></i></span>
+            <div class="stage"><h2><small>05</small>Track the arrival</h2>
+              <div class="duo"><div><b>You</b><p>Open Incoming ambulances and click a hospital with an inbound trip.</p></div><div><b>Waypoint</b><p>The hospital view shows the confirmed vehicle and its estimated arrival window.</p></div></div>
+
+              <p class="decision"><i data-icon="signpost"></i>List empty? Check for pending approvals or cases that have already arrived.</p>
+            </div></li>
+          <li>
+            <span class="marker"><i data-icon="activity"></i></span>
+            <div class="stage"><h2><small>06</small>Finish handover</h2>
+              <div class="duo"><div><b>You</b><p>Return to Live operations. Press Play, or pause and advance five minutes at a time.</p></div><div><b>Waypoint</b><p>After arrival, the case waits for a handover slot. The completed count increases when service ends.</p></div></div>
+
+              <p class="decision"><i data-icon="signpost"></i>Still waiting? Check the queue and slot capacity in Hospital network.</p>
+            </div></li>
+          </ol>
+        </section>
+        <section id="comparison"><h2>Compare routing policies</h2>
+          <p>Try the experiment again with the same simulated demand. Unlike the live run, this comparison uses the saved settings and leaves out manually added pickups and slot changes.</p>
+          <figure class="diagram" aria-label="Matched experiment flow">
+            <div class="node"><i data-icon="mouse-pointer-click"></i><div><b>Choose a scenario and 3, 5 or 10 seeds</b><small>Select Run comparison. Use distinct seeds for each pair of runs.</small></div></div>
+            <div class="flow-label">Same cases and ED snapshot</div>
+            <div class="branches"><div class="node"><i data-icon="map-pin"></i><div><b>Nearest eligible</b><small>Minimize travel time.</small></div></div><div class="node"><i data-icon="route"></i><div><b>Coordinated</b><small>Minimize travel plus offload.</small></div></div></div>
+            <div class="flow-label">Paired outcomes</div>
+            <div class="node"><i data-icon="chart-no-axes-combined"></i><div><b>Check completed and unfinished trips</b><small>If too many trips are unfinished, try a longer duration in Scenario builder and compare again. Otherwise, select Download CSV.</small></div></div>
+          </figure>
+          <a class="textlink" href="docs.html#evaluation">Understand your results <i data-icon="arrow-right"></i></a>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+</body>
+</html>
