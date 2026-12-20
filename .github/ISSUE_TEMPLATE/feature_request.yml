@@ -1,0 +1,35 @@
+name: Feature request
+description: Suggest a change to the simulator or its documentation.
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional examples. Do not include patient details, credentials or private data.
+  - type: textarea
+    id: problem
+    attributes:
+      label: User need
+      description: Who is affected and what task are they trying to complete?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe your suggested improvement.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Acceptance criteria
+      description: How could a tester confirm the improvement worked?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Describe workarounds you have tried.
+    validations:
+      required: false

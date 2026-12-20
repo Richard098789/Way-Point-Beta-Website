@@ -1,0 +1,42 @@
+name: Bug report
+description: Report a reproducible problem with the simulator or website.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional examples. Do not include patient details, credentials or private data.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the page or app view, OS, browser and Node version if applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Number the actions. Include the scenario, seed, routing policy and pickup location when relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected outcome
+      description: What should have happened?
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Actual outcome
+      description: Describe the result and include any redacted error text.
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional evidence
+      description: Optional screenshots or test cases with fictional data only.
+    validations:
+      required: false
