@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Install the simulator, initialize local D1 storage and complete a pickup.">
+  <title>Setup guide · Waypoint</title>
+  <link rel="icon" href="assets/waypoint.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/icons.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="header"></header>
+  <main id="main">
+    <div class="wrap inside">
+      <aside><nav class="toc" aria-label="On this page"><span>On this page</span>
+        <a href="#tutorial">Video walkthrough</a>
+        <a href="#check">1. Check your tools</a>
+        <a href="#clone">2. Download the simulator</a>
+        <a href="#packages">3. Install dependencies</a>
+        <a href="#config">4. Configure local storage</a>
+        <a href="#database">5. Create the database tables</a>
+        <a href="#launch">6. Start the server</a>
+        <a href="#verify">7. Verify setup</a>
+        <a href="#pickup">8. First pickup</a>
+      </nav></aside>
+      <article>
+        <div class="eyebrow">Getting started</div>
+        <h1>Run Waypoint locally</h1>
+        <p class="lead">Install the Toronto simulator on your computer. Use synthetic cases only. This beta is for research and teaching.</p>
+        <section id="tutorial">
+          <h2>Installation and first run</h2>
+          <p>Follow the narrated walkthrough from a clean checkout to a completed handover and CSV export. Pause at each terminal command to follow along.</p>
+          <figure class="movie">
+  <video controls playsinline preload="none" poster="media/guide.jpg" aria-label="Installation and first run">
+    <source src="media/guide.mp4" type="video/mp4">
+    <track kind="captions" src="media/guide.vtt" label="English" srclang="en">
+    <a href="media/guide.mp4">Download Installation and first run</a>
+  </video>
+  <button type="button" class="cover" aria-label="Play Installation and first run" data-play><span><i data-icon="play"></i></span><small>3:17</small></button>
+</figure>
+          <a href="media/guide.mp4" class="textlink" download><i data-icon="download"></i> Download tutorial (MP4)</a>
+        </section>
+        <section id="check" class="step">
+          <h2><span>1</span>Check your tools</h2>
+          <p>Install <a href="https://git-scm.com/downloads">Git</a> and <a href="https://nodejs.org/en/download">Node.js 24 LTS</a> with npm. Use a modern desktop browser and an internet connection for the download. Open Terminal or Command Prompt in a new working folder.</p>
+          <pre><code>git --version
+node --version
+npm --version</code></pre>
+          <p>You should see three version numbers. This walkthrough used Git 2.43, Node 24.22.3 and npm 11.9.0. If a command is missing, reopen your terminal after installation. On Windows, use Command Prompt if PowerShell blocks npm scripts.</p>
+        </section>
+        <section id="clone" class="step">
+          <h2><span>2</span>Download the simulator</h2>
+          <p>Clone the <a href="https://github.com/dcsil/Hospital_Coordination">application repository</a> and enter its <code>ambulance-flow</code> folder. Run these lines in order. Stay in this folder for the remaining steps.</p>
+          <pre><code>git clone https://github.com/dcsil/Hospital_Coordination.git
+cd Hospital_Coordination/ambulance-flow</code></pre>
+          <p>Your terminal should now be in <code>Hospital_Coordination/ambulance-flow</code>. If the folder already exists, use a fresh parent directory or enter your existing checkout. Check that it contains <code>package.json</code>.</p>
+        </section>
+        <section id="packages" class="step">
+          <h2><span>3</span>Install dependencies</h2>
+          <p>The beta lockfile includes React packages with conflicting peer requirements. Use the compatibility flag for this install. It applies only to this command.</p>
+          <pre><code>npm ci --legacy-peer-deps --include=dev --include=optional</code></pre>
+          <p>Wait for <code>added … packages</code>. Deprecation warnings can appear. If you get <code>ERESOLVE</code>, make sure the full command ran with <code>--legacy-peer-deps</code>. If you see <code>ENOSPC</code>, free space on both the installation and temp drives.</p>
+        </section>
+        <section id="config" class="step">
+          <h2><span>4</span>Configure local storage</h2>
+          <p>Run this single command to write <code>wrangler.local.json</code> in your current folder. It configures the same local database ID that the app uses. No Cloudflare account, Google Maps key or training data is required.</p>
+          <pre><code>node -e "require('fs').writeFileSync('wrangler.local.json',JSON.stringify({name:'waypoint-local',compatibility_date:'2026-05-15',d1_databases:[{binding:'DB',database_name:'site-creator-d1',database_id:'00000000-0000-4000-8000-000000000000'}]}))"</code></pre>
+          <p>A successful command returns to the prompt without output. Check for the new file with <code>dir</code> on Windows or <code>ls</code> on macOS and Linux. If it’s missing, use the copy button to preserve both kinds of quotes.</p>
+        </section>
+        <section id="database" class="step">
+          <h2><span>5</span>Create the database tables</h2>
+          <p>Run this once per fresh install, before starting the server. Keep <code>--local</code> in the command.</p>
+          <pre><code>npx wrangler d1 execute DB --local --config wrangler.local.json --file drizzle/0000_aspiring_jasper_sitwell.sql</code></pre>
+          <p>Wrangler should show <code>4 commands executed successfully</code>. If the tables already exist from a previous install, proceed to the next step and check the scenarios endpoint. For file errors, check your current folder and repeat step 4.</p>
+        </section>
+        <section id="launch" class="step">
+          <h2><span>6</span>Start the server</h2>
+          <p>Keep this terminal open while testing.</p>
+          <pre><code>npm run dev</code></pre>
+          <p>Open <a href="http://127.0.0.1:5173/">http://127.0.0.1:5173/</a> in your browser. If the terminal lists a different port, use that port instead. Look for <strong>Find the right hospital.</strong> in the Kinetic Ambulance Flow workspace. That’s the name you’ll see inside Waypoint.</p>
+        </section>
+        <section class="step" id="verify"><h2><span>7</span>Check your installation</h2>
+          <p>Open <a href="http://127.0.0.1:5173/api/health">/api/health</a>. Look for <code>"ok":true</code> and <code>"mode":"simulation"</code>. Then visit <a href="http://127.0.0.1:5173/api/scenarios">/api/scenarios</a>. A fresh database returns <code>[]</code>. If this second check fails, stop the server with <kbd>Ctrl</kbd> + <kbd>C</kbd>, check steps 4 and 5 and restart.</p>
+        </section>
+        <section class="step" id="pickup"><h2><span>8</span>Complete a first pickup</h2>
+          <p>In <strong>Overview</strong>, click <strong>Union Station</strong> and then <strong>Find hospitals</strong>. Scroll past the rankings and click <strong>Simulate pickup at this location</strong>. Live operations opens. Let the clock advance at 15 min / sec until <strong>Completed handovers</strong> increases. If a decision is waiting, use <strong>Review next</strong> and confirm an eligible destination.</p>
+          <p>End the local server with <kbd>Ctrl</kbd> + <kbd>C</kbd>. Next time, repeat step 6 from the same folder. Your local data stays in <code>.wrangler/state</code>.</p>
+          <a class="textlink" href="workflow.html">Explore the full workflow <i data-icon="arrow-right"></i></a>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+</body>
+</html>
